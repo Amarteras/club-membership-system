@@ -1,0 +1,70 @@
+/* Register page specific styles */
+.membership-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.membership-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.membership-card.selected {
+    border-color: #711c1c;
+    background-color: #f8f9fa;
+}
+
+.profile-picture-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 10px auto;
+    display: none;
+}
+
+.membership-section {
+    margin-top: 20px;
+}
+
+.membership-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.price {
+    font-weight: bold;
+    color: #711c1c;
+    margin-top: 10px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.d-none {
+    display: none;
+}
+
+/* Responsive design for membership cards */
+@media (max-width: 768px) {
+    .membership-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .right-panel {
+        padding: 20px;
+    }
+    
+    .membership-card {
+        padding: 10px;
+    }
+} 

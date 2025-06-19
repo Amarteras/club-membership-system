@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -19,5 +20,15 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Create admin user
+        if (!User::where('email', 'admin@club.com')->exists()) {
+            User::create([
+                'name' => 'Admin',
+                'email' => 'admin@club.com',
+                'password' => Hash::make('admin123'),
+                'is_admin' => true,
+            ]);
+        }
     }
 }

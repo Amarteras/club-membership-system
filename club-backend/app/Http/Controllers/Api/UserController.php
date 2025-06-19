@@ -111,4 +111,24 @@ class UserController extends Controller
             ]
         ]);
     }
+
+    /**
+     * Admin dashboard endpoint.
+     */
+    public function adminDashboard(Request $request)
+    {
+        $user = $request->user();
+        if (!$user || !$user->is_admin) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+        return response()->json([
+            'message' => 'Welcome to the admin dashboard',
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'is_admin' => $user->is_admin,
+            ],
+        ]);
+    }
 }

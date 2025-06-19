@@ -27,6 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'user']);
     Route::get('/profile', [UserController::class, 'profile']);
     Route::put('/profile', [UserController::class, 'updateProfile']);
+    Route::get('/admin/dashboard', [UserController::class, 'adminDashboard']);
 });
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {

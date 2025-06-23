@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Leisure Sport Club - Home</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        body { margin: 0; font-family: 'Inter', serif; background: #fff; }
+        .hero-bg {
+            background: url('img/leisure.jpg') center center/cover no-repeat;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.3);
+        }
+        .hero-content {
+            position: relative;
+            color: #fff;
+            text-align: center;
+            z-index: 1;
+        }
+        .hero-title {
+            font-size: 3rem;
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .hero-tagline {
+            font-size: 2rem;
+            font-family: 'Dancing Script', cursive;
+            font-style: italic;
+        }
+        .club-header {
+            background: #7b2323;
+            color: #fff;
+            padding: 0.5rem 0 0 0;
+            text-align: center;
+        }
+        .club-header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            font-family: 'Times New Roman', serif;
+        }
+        .navbar {
+            background: #7b2323;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 3.2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        .nav-link:hover { text-decoration: underline; }
+        .nav-icons {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 1.4rem;
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #fff;
+            color: #7b2323;
+            min-width: 140px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 10;
+            left: 0;
+            top: 2.2rem;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .dropdown-content a {
+            color: #7b2323;
+            padding: 0.5rem 1rem;
+            display: block;
+            text-decoration: none;
+        }
+        .dropdown-content a:hover {
+            background: #f5eaea;
+        }
+        @media (max-width: 700px) {
+            .hero-title { font-size: 2rem; }
+            .hero-tagline { font-size: 1.2rem; }
+            .navbar { flex-direction: column; height: auto; }
+            .nav-links { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+    <link rel="icon" href="img/leisure.jpg" />
+</head>
+<body>
+    <div class="club-header">
+        <h1>LEISURE SPORT<br>CLUB</h1>
+    </div>
+    <nav class="navbar">
+        <div class="nav-links">
+            <div class="dropdown">
+                <a href="#" class="nav-link">ABOUT US</a>
+                <div class="dropdown-content">
+                    <a href="#">Our Story</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="nav-link">MEMBERSHIP</a>
+                <div class="dropdown-content">
+                    <a href="#">Join</a>
+                    <a href="#">Benefits</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="nav-link">SPORTS</a>
+                <div class="dropdown-content">
+                    <a href="#">Tennis</a>
+                    <a href="#">Swimming</a>
+                    <a href="#">Gym</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="nav-link">SCHEDULE</a>
+                <div class="dropdown-content">
+                    <a href="#">Events</a>
+                    <a href="#">Classes</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="nav-link">NEWS & EVENTS</a>
+                <div class="dropdown-content">
+                    <a href="#">News</a>
+                    <a href="#">Upcoming Events</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="nav-link">GALLERY</a>
+                <div class="dropdown-content">
+                    <a href="#">Photos</a>
+                    <a href="#">Videos</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="nav-link">FAQs</a>
+                <div class="dropdown-content">
+                    <a href="#">General</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+        </div>
+        <div class="nav-icons">
+            <span title="Search">&#128269;</span>
+            <span title="Cart">&#128722;</span>
+            <span title="User">&#128100;</span>
+        </div>
+    </nav>
+    <div class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-title">WELCOME TO THE LEISURE CLUB</div>
+            <div class="hero-tagline">Grace. Glory. Game.</div>
+            <div style="margin-top:2rem;">
+                <a href="login.html" style="background:#7b2323;color:#fff;padding:0.7rem 2rem;border-radius:4px;text-decoration:none;font-size:1.1rem;margin-right:1rem;">Login</a>
+                <a href="register.html" style="background:#fff;color:#7b2323;padding:0.7rem 2rem;border-radius:4px;text-decoration:none;font-size:1.1rem;border:1px solid #7b2323;">Register</a>
+            </div>
+        </div>
+    </div>
+    <script>
+    // Redirect to home.html if accessed as index.html or /
+    if (window.location.pathname === '/' || window.location.pathname.endsWith('index.html')) {
+        window.location.replace('home.html');
+    }
+    </script>
+</body>
+</html> 

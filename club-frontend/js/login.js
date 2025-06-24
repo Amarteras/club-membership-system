@@ -47,10 +47,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 localStorage.setItem('auth_token', data.data.token);
                 localStorage.setItem('user_name', data.data.user.name);
                 localStorage.setItem('membership_type', data.data.user.membership_type);
-                
-                // Redirect to dashboard
-                alert('Login successful!');
-                window.location.href = 'dashboard.html';
+                if (typeof data.data.user.is_admin !== 'undefined') {
+                    localStorage.setItem('is_admin', data.data.user.is_admin);
+                }
+                // Redirect based on admin status
+                if (data.data.user.is_admin) {
+                    alert('Login successful!');
+                    window.location.href = 'admin_dashboard.html';
+                } else {
+                    alert('Login successful!');
+                    window.location.href = 'dashboard.html';
+                }
             } else {
                 alert('Login failed: ' + data.message);
             }

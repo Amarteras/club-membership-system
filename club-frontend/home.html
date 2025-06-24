@@ -1,196 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leisure Sport Club - Home</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="css/style.css" />
-    <style>
-        body { margin: 0; font-family: 'Inter', serif; background: #fff; }
-        .hero-bg {
-            background: url('img/leisure.jpg') center center/cover no-repeat;
-            height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        .hero-overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.3);
-        }
-        .hero-content {
-            position: relative;
-            color: #fff;
-            text-align: center;
-            z-index: 1;
-        }
-        .hero-title {
-            font-size: 3rem;
-            font-family: 'Times New Roman', serif;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-        .hero-tagline {
-            font-size: 2rem;
-            font-family: 'Dancing Script', cursive;
-            font-style: italic;
-        }
-        .club-header {
-            background: #7b2323;
-            color: #fff;
-            padding: 0.5rem 0 0 0;
-            text-align: center;
-        }
-        .club-header h1 {
-            margin: 0;
-            font-size: 2.2rem;
-            letter-spacing: 2px;
-            font-family: 'Times New Roman', serif;
-        }
-        .navbar {
-            background: #7b2323;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 2rem;
-            height: 3.2rem;
-        }
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-        }
-        .nav-link {
-            color: #fff;
-            text-decoration: none;
-            font-size: 1rem;
-            position: relative;
-            padding: 0.5rem 0;
-        }
-        .nav-link:hover { text-decoration: underline; }
-        .nav-icons {
-            display: flex;
-            gap: 1.2rem;
-            font-size: 1.4rem;
-        }
-        .dropdown {
-            position: relative;
-        }
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background: #fff;
-            color: #7b2323;
-            min-width: 140px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            z-index: 10;
-            left: 0;
-            top: 2.2rem;
-        }
-        .dropdown:hover .dropdown-content {
-            display: block;
-        }
-        .dropdown-content a {
-            color: #7b2323;
-            padding: 0.5rem 1rem;
-            display: block;
-            text-decoration: none;
-        }
-        .dropdown-content a:hover {
-            background: #f5eaea;
-        }
-        @media (max-width: 700px) {
-            .hero-title { font-size: 2rem; }
-            .hero-tagline { font-size: 1.2rem; }
-            .navbar { flex-direction: column; height: auto; }
-            .nav-links { flex-direction: column; gap: 0.5rem; }
-        }
-    </style>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
-    <link rel="icon" href="img/leisure.jpg" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Link to your main CSS file -->
+    <link rel="stylesheet" href="main.css">
 </head>
-<body>
-    <div class="club-header">
-        <h1>LEISURE SPORT<br>CLUB</h1>
-    </div>
-    <nav class="navbar">
-        <div class="nav-links">
-            <div class="dropdown">
-                <a href="#" class="nav-link">ABOUT US</a>
-                <div class="dropdown-content">
-                    <a href="#">Our Story</a>
-                    <a href="#">Contact</a>
-                </div>
-            </div>
-            <div class="dropdown">
-                <a href="#" class="nav-link">MEMBERSHIP</a>
-                <div class="dropdown-content">
-                    <a href="#">Join</a>
-                    <a href="#">Benefits</a>
-                </div>
-            </div>
-            <div class="dropdown">
-                <a href="#" class="nav-link">SPORTS</a>
-                <div class="dropdown-content">
-                    <a href="#">Tennis</a>
-                    <a href="#">Swimming</a>
-                    <a href="#">Gym</a>
-                </div>
-            </div>
-            <div class="dropdown">
-                <a href="#" class="nav-link">SCHEDULE</a>
-                <div class="dropdown-content">
-                    <a href="#">Events</a>
-                    <a href="#">Classes</a>
-                </div>
-            </div>
-            <div class="dropdown">
-                <a href="#" class="nav-link">NEWS & EVENTS</a>
-                <div class="dropdown-content">
-                    <a href="#">News</a>
-                    <a href="#">Upcoming Events</a>
-                </div>
-            </div>
-            <div class="dropdown">
-                <a href="#" class="nav-link">GALLERY</a>
-                <div class="dropdown-content">
-                    <a href="#">Photos</a>
-                    <a href="#">Videos</a>
-                </div>
-            </div>
-            <div class="dropdown">
-                <a href="#" class="nav-link">FAQs</a>
-                <div class="dropdown-content">
-                    <a href="#">General</a>
-                    <a href="#">Support</a>
-                </div>
-            </div>
+<body class="bg-gray-100">
+    <!-- Main Navigation Bar -->
+    <nav class="bg-[#8C1515] text-white shadow-lg py-5 px-10 flex flex-col items-center relative w-full mt-4 rounded-none">
+        <div class="flex items-center text-3xl font-extrabold mb-4">
+            <img src="logo.png" alt="Leisure Sport Club Logo" class="h-10 w-10 mr-3 rounded-md">
+            LEISURE SPORT CLUB
         </div>
-        <div class="nav-icons">
-            <span title="Search">&#128269;</span>
-            <span title="Cart">&#128722;</span>
-            <span title="User">&#128100;</span>
+        
+        <!-- Navigation Links - Centered Below Logo -->
+        <div class="flex items-center space-x-6 lg:space-x-8 text-base font-medium justify-center w-full">
+            <a href="#" class="text-white hover:text-gray-300 py-2 flex items-center whitespace-nowrap">ABOUT US <i class="fas fa-caret-down ml-1 text-xs"></i></a>
+            <a href="#" class="text-white hover:text-gray-300 py-2 flex items-center whitespace-nowrap">MEMBERSHIP <i class="fas fa-caret-down ml-1 text-xs"></i></a>
+            <a href="#" class="text-white hover:text-gray-300 py-2 flex items-center whitespace-nowrap">SPORTS <i class="fas fa-caret-down ml-1 text-xs"></i></a>
+            <a href="#" class="text-white hover:text-gray-300 py-2 flex items-center whitespace-nowrap">SCHEDULE <i class="fas fa-caret-down ml-1 text-xs"></i></a>
+            <a href="#" class="text-white hover:text-gray-300 py-2 flex items-center whitespace-nowrap">NEWS & EVENTS <i class="fas fa-caret-down ml-1 text-xs"></i></a>
+            <a href="#" class="text-white hover:text-gray-300 py-2 whitespace-nowrap">GALLERY</a>
+            <a href="#" class="text-white hover:text-gray-300 py-2 flex items-center whitespace-nowrap">FAQ <i class="fas fa-caret-down ml-1 text-xs"></i></a>
+        </div>
+
+        <!-- Right-aligned Icons (Search, Cart, User) - Absolutely positioned -->
+        <div class="absolute top-5 right-10 flex space-x-6">
+            <a href="#" class="hover:text-gray-300"><i class="fas fa-search text-xl"></i></a>
+            <a href="#" class="hover:text-gray-300"><i class="fas fa-shopping-cart text-xl"></i></a>
+            <a href="#" class="hover:text-gray-300"><i class="fas fa-user text-xl"></i></a>
         </div>
     </nav>
-    <div class="hero-bg">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="hero-title">WELCOME TO THE LEISURE CLUB</div>
-            <div class="hero-tagline">Grace. Glory. Game.</div>
-            <div style="margin-top:2rem;">
-                <a href="login.html" style="background:#7b2323;color:#fff;padding:0.7rem 2rem;border-radius:4px;text-decoration:none;font-size:1.1rem;margin-right:1rem;">Login</a>
-                <a href="register.html" style="background:#fff;color:#7b2323;padding:0.7rem 2rem;border-radius:4px;text-decoration:none;font-size:1.1rem;border:1px solid #7b2323;">Register</a>
+
+    <!-- Hero Section - Now full width and without rounded corners -->
+    <section class="relative flex items-center justify-center h-[600px] text-white overflow-hidden w-full hero-section-with-image">
+        <!-- The actual image goes here -->
+        <img
+            src="court.png"
+            alt="Leisure Club Tennis Court at Sunset"
+            class="absolute inset-0 w-full h-full object-cover z-0"
+            onerror="this.onerror=null;this.src='https://placehold.co/1920x600/cccccc/333333?text=Image+Not+Found';"
+        >
+        <!-- Content overlay -->
+        <div class="relative z-10 text-center p-8">
+            <h1 class="text-6xl md:text-7xl font-bold mb-4 tracking-wide drop-shadow-lg">WELCOME TO THE LEISURE CLUB</h1>
+            <p class="text-2xl font-light italic font-playfair-display text-gray-200 drop-shadow-md">Grace. Glory. Game.</p>
+        </div>
+        <!-- Scroll down icon -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10">
+            <a href="#red-section" class="text-white text-5xl opacity-80 hover:opacity-100 transition-opacity duration-300 animate-bounce">
+                <i class="fas fa-chevron-circle-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Red Section with Video Placeholder - now full width -->
+    <section id="red-section" class="bg-[#8C1515] text-white py-20 px-10 text-center w-full mt-8 rounded-none">
+        <h2 class="text-4xl font-bold mb-16 uppercase">WORLD CLASS LEISURE SPORT DESTINATION</h2>
+        <div class="flex justify-center px-4">
+            <div class="video-placeholder flex items-center justify-center">
+                <i class="fas fa-play-circle video-icon"></i>
             </div>
         </div>
-    </div>
-    <script>
-    // Redirect to home.html if accessed as index.html or /
-    if (window.location.pathname === '/' || window.location.pathname.endsWith('index.html')) {
-        window.location.replace('home.html');
-    }
-    </script>
+    </section>
+
+    <!-- Information Section (Stats) - now full width -->
+    <section class="bg-white py-16 px-10 text-center w-full mt-8 shadow-lg rounded-none">
+        <h2 class="text-4xl font-bold text-gray-800 mb-6">Bibendum amet at molestie mattis.</h2>
+        <p class="text-gray-600 mb-16 max-w-3xl mx-auto leading-relaxed">
+            Phasellus morbi et augue nec, in et ullamcorper et elit. Condimentum ut proin et maecenas eu. Pellentesque in viverra nunc, ullamcorper ut. Non, amet, molestie massa, amet suscipit molestie. Ipsum ut eu condimentum vel. Lobortis eu vel euismod leo.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-4">
+            <div class="bg-gray-50 p-10 rounded-xl shadow-md flex flex-col items-center justify-center transition-transform transform hover:scale-105 duration-300">
+                <i class="fas fa-smile text-[#B31B1B] text-5xl mb-6"></i>
+                <p class="text-5xl font-extrabold text-gray-800">250+</p>
+                <p class="text-gray-600 text-lg mt-2">happy customer</p>
+            </div>
+            <div class="bg-gray-50 p-10 rounded-xl shadow-md flex flex-col items-center justify-center transition-transform transform hover:scale-105 duration-300">
+                <i class="fas fa-tasks text-[#B31B1B] text-5xl mb-6"></i>
+                <p class="text-5xl font-extrabold text-gray-800">600+</p>
+                <p class="text-gray-600 text-lg mt-2">completed projects</p>
+            </div>
+            <div class="bg-gray-50 p-10 rounded-xl shadow-md flex flex-col items-center justify-center transition-transform transform hover:scale-105 duration-300">
+                <i class="fas fa-users text-[#B31B1B] text-5xl mb-6"></i>
+                <p class="text-5xl font-extrabold text-gray-800">1.8K+</p>
+                <p class="text-gray-600 text-lg mt-2">active users</p>
+            </div>
+            <div class="bg-gray-50 p-10 rounded-xl shadow-md flex flex-col items-center justify-center transition-transform transform hover:scale-105 duration-300">
+                <i class="fas fa-star text-[#B31B1B] text-5xl mb-6"></i>
+                <p class="text-5xl font-extrabold text-gray-800">11K+</p>
+                <p class="text-gray-600 text-lg mt-2">followers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section - now full width -->
+    <section class="bg-white py-16 px-10 text-center w-full mt-8 shadow-lg rounded-none">
+        <h2 class="text-4xl font-bold text-gray-800 mb-6">Bibendum amet at molestie mattis.</h2>
+        <p class="text-gray-600 mb-16 max-w-3xl mx-auto leading-relaxed">
+            Phasellus morbi et augue nec, in et ullamcorper et elit. Condimentum ut proin et maecenas eu. Pellentesque in viverra nunc, ullamcorper ut. Non, amet, molestie massa, amet suscipit molestie. Ipsum ut eu condimentum vel.
+        </p>
+        <div class="flex justify-center space-x-6">
+            <button class="bg-[#B31B1B] text-white py-4 px-10 rounded-full font-semibold text-lg hover:bg-red-800 transition-colors duration-300 shadow-lg">Primary Action</button>
+            <button class="border-2 border-[#B31B1B] text-[#B31B1B] py-4 px-10 rounded-full font-semibold text-lg hover:bg-red-50 transition-colors duration-300 shadow-lg">Secondary Action</button>
+        </div>
+    </section>
+
+    <!-- Footer - now full width -->
+    <footer class="bg-[#1a1a1a] text-gray-400 py-16 px-10 w-full mt-8 rounded-none">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+            <!-- Footer Logo/Description -->
+            <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                <div class="text-3xl font-extrabold text-white mb-6">Leisure Sport Club</div>
+                <p class="text-base leading-relaxed">
+                    Leverage agile frameworks to provide a robust synopsis for high level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition.
+                </p>
+            </div>
+
+            <!-- Footer Links Columns -->
+            <div>
+                <h4 class="font-bold text-white text-lg mb-6">Column One</h4>
+                <ul class="space-y-3 text-base">
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Twenty Three</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Twenty Four</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Twenty Five</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Twenty Six</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-lg mb-6">Column Two</h4>
+                <ul class="space-y-3 text-base">
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Fifty Eight</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Eighty Seven</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Ninety Two</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Forty Five</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-lg mb-6">Column Three</h4>
+                <ul class="space-y-3 text-base">
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Forty Eight</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">One Hundred</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Seven Eight</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors duration-200">Nine Six</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer Subscription and Social -->
+            <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                <h4 class="font-bold text-white text-lg mb-6">Subscribe to our Newsletter</h4>
+                <div class="flex mb-6">
+                    <input type="email" placeholder="Enter your email" class="flex-grow p-4 rounded-l-lg focus:outline-none text-gray-900 bg-gray-700 text-white placeholder-gray-400" />
+                    <button class="bg-[#B31B1B] text-white p-4 rounded-r-lg hover:bg-red-800 transition-colors duration-300 font-semibold">Subscribe</button>
+                </div>
+                <div class="mb-6">
+                    <h4 class="font-bold text-white text-lg mb-4">Download App</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="flex items-center bg-gray-700 text-white px-4 py-3 rounded-lg hover:bg-gray-600 transition-colors duration-300">
+                            <i class="fab fa-apple text-2xl mr-3"></i>
+                            <div>
+                                <div class="text-xs">Download on the</div>
+                                <div class="font-bold text-sm">App Store</div>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center bg-gray-700 text-white px-4 py-3 rounded-lg hover:bg-gray-600 transition-colors duration-300">
+                            <i class="fab fa-google-play text-2xl mr-3"></i>
+                            <div>
+                                <div class="text-xs">GET IT ON</div>
+                                <div class="font-bold text-sm">Google Play</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="flex space-x-5 text-2xl">
+                    <a href="#" class="hover:text-white transition-colors duration-200"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-white transition-colors duration-200"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="hover:text-white transition-colors duration-200"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-white transition-colors duration-200"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-10 pt-8 text-center text-sm text-gray-500">
+            &copy; 2025 Leisure Sport Club. All rights reserved.
+        </div>
+    </footer>
 </body>
-</html> 
+</html>

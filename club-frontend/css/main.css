@@ -1,0 +1,38 @@
+/*
+    main.css
+
+    This file contains all custom CSS rules for the Leisure Sport Club website.
+    Most of the styling is still handled by Tailwind CSS classes directly in home.html.
+    This file is used for global styles and specific custom rules not easily
+    achievable with Tailwind utility classes.
+*/
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Light gray background for the page */
+}
+
+/* Custom styles for the hero section background image */
+.hero-background {
+    background-image: url('https://placehold.co/1920x600/1a202c/ffffff?text=Tennis+Court+Background'); /* Placeholder image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Custom styling for the video placeholder */
+.video-placeholder {
+    background-color: #d1d5db; /* Light gray */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 350px; /* Fixed height for the placeholder */
+    width: 100%;
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+}
+
+.video-icon {
+    font-size: 5rem; /* Larger icon */
+    color: #4b5563; /* Darker gray */
+}

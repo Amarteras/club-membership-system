@@ -20,6 +20,13 @@
     <!-- This div will also handle the fixed positioning for the header content -->
     <div id="header-placeholder" class="fixed top-0 left-0 w-full z-50"></div>
 
+    <script>
+        // Redirect to login if not authenticated
+        if (!localStorage.getItem('auth_token')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+
     <main class="max-w-6xl mx-auto w-full py-16 px-4 sm:px-6 lg:px-8">
         <h1 class="text-4xl md:text-5xl font-bold text-white text-center mb-16 uppercase tracking-wide">
             BOOK ACTIVITY
@@ -34,7 +41,7 @@
                     <p class="text-gray-600 mb-4 text-base leading-relaxed">
                         Affordable access for casual users. Join community activities and events. Up to 5 activity bookings per month and more perks.
                     </p>
-                    <a href="#" class="book-now-link">
+                    <a href="booking-details.html?activity=Pickle%20Ball" class="book-now-link">
                         Book Now <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -48,7 +55,7 @@
                     <p class="text-gray-600 mb-4 text-base leading-relaxed">
                         Premium, all-access experience. All Gold benefits, VIP access to premium facilities (e.g., private courts, trainers)
                     </p>
-                    <a href="#" class="book-now-link">
+                    <a href="booking-details.html?activity=Archery" class="book-now-link">
                         Book Now <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -62,7 +69,7 @@
                     <p class="text-gray-600 mb-4 text-base leading-relaxed">
                         Affordable access for casual users. Join community activities and events. Up to 5 activity bookings per month and more perks.
                     </p>
-                    <a href="#" class="book-now-link">
+                    <a href="booking-details.html?activity=Swimming" class="book-now-link">
                         Book Now <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -76,7 +83,7 @@
                     <p class="text-gray-600 mb-4 text-base leading-relaxed">
                         Premium, all-access experience. All Gold benefits, VIP access to premium facilities (e.g., private courts, trainers)
                     </p>
-                    <a href="#" class="book-now-link">
+                    <a href="booking-details.html?activity=Equine" class="book-now-link">
                         Book Now <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>

@@ -7,7 +7,7 @@ body {
 }
 
 .webpage-header {
-    background-color: #792B2B;
+    background-color: #671A1A;
     color: #fff;
     padding: 20px 0;
     text-align: center;
@@ -27,12 +27,11 @@ body {
 .header-logo {
     font-family: 'Playfair Display', serif;
     font-size: 36px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 2px;
     display: flex;
     align-items: center;
     flex-grow: 1;
-    justify-content: center;
     color: #fff;
 }
 
@@ -43,11 +42,12 @@ body {
 }
 
 .header-icons {
-    font-size: 26px;
-    display: flex;
-    gap: 30px;
-    flex-shrink: 0;
-    color: #fff;
+  font-size: 26px;
+  display: flex;
+  gap: 30px;
+  flex-shrink: 0;
+  color: #fff;
+  margin-left: 24px; /* Add space between icons and logo */
 }
 
 .header-icons i {
@@ -99,6 +99,21 @@ body {
     color: rgba(255, 255, 255, 0.8);
 }
 
+.header-nav ul li.has-dropdown > a::after {
+  content: "\f078"; /* Font Awesome fa-chevron-down */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  transition: transform 0.2s;
+}
+
+.header-nav ul li.has-dropdown > a:hover::after {
+  transform: rotate(-180deg);
+}
+
 @media (max-width: 1024px) {
     .header-top-bar, .header-nav ul {
         padding: 0 30px;
@@ -129,9 +144,9 @@ body {
         padding: 0 20px;
     }
     .header-logo {
-        font-size: 28px;
-        margin-bottom: 15px;
-        letter-spacing: 1.5px;
+      font-size: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
     }
     .logo-emblem {
         font-size: 24px;
@@ -178,9 +193,9 @@ body {
     }
 }
 
-/* Remove duplicate or conflicting header/nav styles */
-.font-times-new-roman, .font-fanwood-text, .font-gwendolyn {
-    font-family: inherit !important;
+/* Use Times New Roman for header navigation */
+.header-nav, .header-nav * {
+  font-family: 'Times New Roman', Times, serif !important;
 }
 
 * {
@@ -533,13 +548,12 @@ li {
   }
 }
 
-/* === Footer Styles (Webpage Interface Version) === */
+
 .footer-container {
     background-color: #4F4F4F;
     color: #C0C0C0;
-    padding: 40px 60px 0 60px; /* Top/side padding, no bottom margin */
+    padding: 20px 60px 0 60px; /* Top/side padding, no bottom margin *
     width: 100vw;
-    max-width: none;
     margin: 0;
     box-shadow: none;
     border-radius: 0;
@@ -614,16 +628,23 @@ main {
 }
 
 .newsletter-form input[type="email"] {
-    background-color: #616161;
-    border: 1px solid #757575;
-    padding: 10px 10px 10px 35px;
-    border-radius: 4px;
-    color: #E0E0E0;
-    font-size: 0.9em;
-    width: 280px;
-    max-width: 100%;
-    outline: none;
-    transition: border-color 0.3s ease;
+  background-color: #616161;
+  border: 1px solid #757575;
+  padding: 10px 10px 10px 35px;
+  border-radius: 4px;
+  color: #E0E0E0;
+  font-size: 0.9em;
+  width: 130px; 
+  max-width: 100%;
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+
+}
+@media (max-width: 768px) {
+  .newsletter-form input[type="email"] {
+    width: 100%;
+  }
 }
 
 .newsletter-form input[type="email"]::placeholder {
@@ -635,16 +656,24 @@ main {
 }
 
 .subscribe-button {
-    background-color: #8B0000;
-    color: #ffffff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 0.9em;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
-    white-space: nowrap;
+  background-color: #8B0000;
+  color: #ffffff;
+  padding: 10px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+  width: 140px; /* Match input width */
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  .subscribe-button {
+    width: 100%;
+  }
 }
 
 .subscribe-button:hover {
@@ -819,4 +848,69 @@ main {
         width: 100px;
         height: 35px;
     }
+}
+
+/* Modal styles for admin user management */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.4);
+}
+.modal-content {
+  background-color: #fff;
+  margin: 5% auto;
+  padding: 30px 20px;
+  border: 1px solid #888;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 8px;
+  position: relative;
+  color: #222;
+}
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 10px;
+}
+.close:hover,
+.close:focus {
+  color: #671A1A;
+  text-decoration: none;
+  cursor: pointer;
+}
+#userListContainer table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+#userListContainer th, #userListContainer td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+#userListContainer th {
+  background-color: #f2f2f2;
+}
+#addUserBtn {
+  background: #671A1A;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+#addUserBtn:hover {
+  background: #a83232;
 }

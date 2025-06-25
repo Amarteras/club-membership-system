@@ -39,31 +39,35 @@ function loadDashboardData() {
 
 function loadRecentActivities() {
     const recentActivitiesDiv = document.getElementById('recentActivities');
-    
-    // Simulate loading data from server
-    setTimeout(() => {
-        const activities = [
-            { name: 'Swimming', date: '2024-01-15', time: '10:00 AM' },
-            { name: 'Gym Workout', date: '2024-01-14', time: '2:00 PM' },
-            { name: 'Tennis', date: '2024-01-13', time: '4:00 PM' }
-        ];
-        
+    const token = localStorage.getItem('auth_token');
+    recentActivitiesDiv.innerHTML = '<p>Loading booking history...</p>';
+    fetch(`${API_BASE_URL}/bookings`, {
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
         let html = '';
-        if (activities.length > 0) {
-            activities.forEach(activity => {
+        if (data.success && data.data.length > 0) {
+            data.data.forEach(booking => {
                 html += `
                     <div class="activity-item">
-                        <strong>${activity.name}</strong><br>
-                        <small>${activity.date} at ${activity.time}</small>
+                        <strong>${booking.activity}</strong><br>
+                        <small>${booking.date} at ${booking.time} for ${booking.duration} hour(s)</small>
                     </div>
                 `;
             });
         } else {
-            html = '<p>No recent activities</p>';
+            html = '<p>No booking history</p>';
         }
-        
         recentActivitiesDiv.innerHTML = html;
-    }, 1000);
+    })
+    .catch(() => {
+        recentActivitiesDiv.innerHTML = '<p style="color:red;">Failed to load booking history.</p>';
+    });
 }
 
 function loadPaymentStatus() {

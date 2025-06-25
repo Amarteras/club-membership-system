@@ -18,8 +18,7 @@
                 <a href="#" id="logoutLink">Logout</a>
             </nav>
         </header>
-        <main class="dashboard-main">
-            <div class="welcome-section">
+        <main class="dashboard-main">            <div class="welcome-section">
                 <h2>Welcome, <span id="adminName">Admin</span>!</h2>
                 <p>Email: <span id="adminEmail">admin@club.com</span></p>
             </div>
@@ -42,5 +41,17 @@
         </main>
     </div>
     <script src="js/admin_dashboard.js"></script>
+    <!-- User Management Modal -->
+    <div id="userManagementModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" id="closeUserModal">&times;</span>
+            <h2>User Management</h2>
+            <button id="addUserBtn">Add User</button>
+            <div id="userListContainer">
+                <p>Loading users...</p>
+            </div>
+            <div id="userFormContainer" style="display:none;"></div>
+        </div>
+    </div>
 </body>
 </html> 

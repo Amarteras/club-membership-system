@@ -131,4 +131,107 @@ class UserController extends Controller
             ],
         ]);
     }
+
+    /**
+     * Admin: List all users
+     */
+    public function index(Request $request)
+    {
+        $user = $request->user();
+        if (!$user || !$user->is_admin) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+        $users = \App\Models\User::all();
+        return response()->json(['success' => true, 'data' => $users]);
+    }
+
+    /**
+     * Admin: Show a single user
+     */
+    public function show(Request $request, $id)
+    {
+        $user = $request->user();
+        if (!$user || !$user->is_admin) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+        $target = \App\Models\User::find($id);
+        if (!$target) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+        return response()->json(['success' => true, 'data' => $target]);
+    }
+
+    /**
+     * Admin: Create a new user
+     */
+    public function store(Request $request)
+    {
+        $user = $request->user();
+        if (!$user || !$user->is_admin) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8',
+            'is_admin' => 'boolean',
+        ]);
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
+        }
+        $data = $validator->validated();
+        $data['password'] = bcrypt($data['password']);
+        $newUser = \App\Models\User::create($data);
+        return response()->json(['success' => true, 'data' => $newUser], 201);
+    }
+
+    /**
+     * Admin: Update a user
+     */
+    public function update(Request $request, $id)
+    {
+        $user = $request->user();
+        if (!$user || !$user->is_admin) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+        $target = \App\Models\User::find($id);
+        if (!$target) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+        $validator = Validator::make($request->all(), [
+            'name' => 'sometimes|string|max:255',
+            'email' => 'sometimes|string|email|max:255|unique:users,email,' . $id,
+            'password' => 'sometimes|string|min:8',
+            'is_admin' => 'sometimes|boolean',
+        ]);
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
+        }
+        $data = $validator->validated();
+        if (isset($data['password'])) {
+            $data['password'] = bcrypt($data['password']);
+        }
+        $target->update($data);
+        return response()->json(['success' => true, 'data' => $target]);
+    }
+
+    /**
+     * Admin: Delete a user
+     */
+    public function destroy(Request $request, $id)
+    {
+        $user = $request->user();
+        if (!$user || !$user->is_admin) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+        $target = \App\Models\User::find($id);
+        if (!$target) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+        if ($target->id == $user->id) {
+            return response()->json(['message' => 'You cannot delete yourself.'], 403);
+        }
+        $target->delete();
+        return response()->json(['success' => true, 'message' => 'User deleted.']);
+    }
 } 

@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Save registration data to localStorage (including password confirmation)
         const registrationData = {};
         formData.forEach((value, key) => {
-            registrationData[key] = value;
+                registrationData[key] = value;
         });
         localStorage.setItem('registration_data', JSON.stringify(registrationData));
 

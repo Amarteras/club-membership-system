@@ -2,7 +2,7 @@
 const API_BASE_URL = 'http://localhost:8000/api';
 document.addEventListener('DOMContentLoaded', function() {
     // Check for registration data
-    const regData = JSON.parse(localStorage.getItem('pending_registration'));
+    const regData = JSON.parse(localStorage.getItem('registration_data'));
     if (!regData) {
         alert('Registration data missing. Please register again.');
         window.location.href = 'register.html';
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             const data = await response.json();
             if (data.success) {
-                localStorage.removeItem('pending_registration');
+                localStorage.removeItem('registration_data');
                 localStorage.setItem('auth_token', data.data.token);
                 localStorage.setItem('user_name', data.data.user.name);
                 localStorage.setItem('membership_type', data.data.user.membership_type);

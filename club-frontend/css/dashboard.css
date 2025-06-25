@@ -5,7 +5,7 @@
 }
 
 .dashboard-header {
-    background-color: #711c1c;
+    background-color: #671A1A;
     color: white;
     padding: 1rem 2rem;
     display: flex;
@@ -90,7 +90,7 @@
 }
 
 .dashboard-card ul li a {
-    color: #711c1c;
+    color: #671A1A;
     text-decoration: none;
     display: block;
     padding: 0.5rem;

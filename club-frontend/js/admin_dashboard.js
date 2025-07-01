@@ -5,6 +5,28 @@ document.addEventListener('DOMContentLoaded', async function() {
         return;
     }
 
+    const logoutLink = document.getElementById('logoutLink');
+    if (logoutLink) {
+        logoutLink.addEventListener('click', async function (e) {
+            e.preventDefault();
+
+            try {
+                await fetch('http://localhost:8000/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+            } catch (err) {
+                console.warn('Logout request failed, maybe already logged out');
+            }
+
+            localStorage.removeItem('auth_token');
+            window.location.href = 'login.html';
+        });
+    }
+
     try {
         const response = await fetch('http://localhost:8000/api/admin/dashboard', {
             headers: {
@@ -177,4 +199,5 @@ document.addEventListener('DOMContentLoaded', async function() {
             fetchUsers();
         });
     };
+
 }); 

@@ -4,54 +4,146 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Admin Dashboard - Club Membership</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" />
+    <!-- Link to your general styles (if you have one) -->
     <link rel="stylesheet" href="css/style.css" />
+    <!-- Link to the dashboard specific styles -->
     <link rel="stylesheet" href="css/dashboard.css" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
     <div class="dashboard-container">
-        <header class="dashboard-header">
-            <h1>Admin Dashboard</h1>
-            <nav>
-                <a href="admin_dashboard.html" class="active">Dashboard</a>
-                <a href="admin_profile.html">Profile</a>
-                <a href="#" id="logoutLink">Logout</a>
-            </nav>
-        </header>
-        <main class="dashboard-main">            <div class="welcome-section">
-                <h2>Welcome, <span id="adminName">Admin</span>!</h2>
-                <p>Email: <span id="adminEmail">admin@club.com</span></p>
-            </div>
-            <div class="dashboard-grid">
-                <div class="dashboard-card">
-                    <h3>Admin Actions</h3>
-                    <ul>
-                        <li><a href="#" id="manageUsers">Manage Users</a></li>
-                        <li><a href="#" id="viewReports">View Reports</a></li>
-                        <!-- Add more admin actions here -->
-                    </ul>
+        <!-- Left Navigation Menu -->
+        <aside class="left-nav">
+            <div class="nav-header">
+                <div class="logo-section">
+                    <i class="fas fa-times-circle logo-icon"></i> <!-- Placeholder icon for logo -->
+                            <a href="home.html"><img src="img/logo.png" alt="Leisure Sport Club logo featuring a stylized tennis racket and ball with club name in elegant serif font, set against a vibrant background evoking energy and community spirit" class="h-10 w-10 mr-3 rounded-md" onerror="this.onerror=null;this.src='https://via.placeholder.com/40x40?text=Logo';"></a>
+                    <span class="logo-text">Leisure Sport <span class="logo-subtext">Club</span></span>
                 </div>
-                <div class="dashboard-card">
-                    <h3>System Info</h3>
-                    <div id="systemInfo">
-                        <p>Loading system info...</p>
+                <div class="profile-icons">
+                    <i class="fas fa-user-circle profile-icon"></i>
+                    <i class="fas fa-cog profile-icon"></i>
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
                     </div>
                 </div>
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Search for..." class="search-input">
+                </div>
             </div>
-        </main>
-    </div>
-    <script src="js/admin_dashboard.js"></script>
-    <!-- User Management Modal -->
-    <div id="userManagementModal" class="modal" style="display:none;">
-        <div class="modal-content">
-            <span class="close" id="closeUserModal">&times;</span>
-            <h2>User Management</h2>
-            <button id="addUserBtn">Add User</button>
-            <div id="userListContainer">
-                <p>Loading users...</p>
-            </div>
-            <div id="userFormContainer" style="display:none;"></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="nav-item active"><i class="fas fa-home nav-icon"></i> Home</a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-clipboard-list nav-icon"></i> Activities</a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-tag nav-icon"></i> Products</a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-users nav-icon"></i> Members</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-content-area">
+            <header class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <nav>
+                    <a href="admin_dashboard.html" class="active">Dashboard</a>
+                    <a href="admin_profile.html">Profile</a>
+                    <a href="#" id="logoutLink">Logout</a>
+                </nav>
+            </header>
+            <main class="dashboard-main">
+                <div class="welcome-section">
+                    <h2>Welcome, <span id="adminName">Admin</span>!</h2>
+                    <p>Email: <span id="adminEmail">admin@club.com</span></p>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Admin Actions</h3>
+                        <ul>
+                            <li><a href="manage_user.html" id="manageUsers">Manage Users</a></li>
+                            <li><a href="#" id="viewReports">View Reports</a></li>
+                            <!-- Add more admin actions here -->
+                        </ul>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>System Info</h3>
+                        <div id="systemInfo">
+                            <p>Loading system info...</p>
+                        </div>
+                    </div>
+
+                    <!-- All Registered Users Card -->
+                    <div class="dashboard-card">
+                        <h3>All Registered Users</h3>
+                        <div id="allUsersList" class="user-list-section">
+                            <div class="user-list-item">
+                                <span>John Doe</span>
+                                <span>john.doe@example.com</span>
+                            </div>
+                            <div class="user-list-item">
+                                <span>Jane Smith</span>
+                                <span>jane.smith@example.com</span>
+                            </div>
+                            <div class="user-list-item">
+                                <span>Peter Jones</span>
+                                <span>peter.jones@example.com</span>
+                            </div>
+                            <div class="user-list-item">
+                                <span>Alice Brown</span>
+                                <span>alice.brown@example.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users by Membership Tier Card -->
+                    <div class="dashboard-card">
+                        <h3>Users by Membership Tier</h3>
+                        <div id="usersByTier" class="user-list-section">
+                            <div class="user-tier-section">
+                                <h4>Gold Tier</h4>
+                                <div class="user-list-item">
+                                    <span>Michael Johnson</span>
+                                    <span>michael.j@example.com</span>
+                                </div>
+                                <div class="user-list-item">
+                                    <span>Emily Davis</span>
+                                    <span>emily.d@example.com</span>
+                                </div>
+                            </div>
+
+                            <div class="user-tier-section">
+                                <h4>Silver Tier</h4>
+                                <div class="user-list-item">
+                                    <span>David Wilson</span>
+                                    <span>david.w@example.com</span>
+                                </div>
+                                <div class="user-list-item">
+                                    <span>Sarah Miller</span>
+                                    <span>sarah.m@example.com</span>
+                                </div>
+                                <div class="user-list-item">
+                                    <span>Chris Taylor</span>
+                                    <span>chris.t@example.com</span>
+                                </div>
+                            </div>
+
+                            <div class="user-tier-section">
+                                <h4>Bronze Tier</h4>
+                                <div class="user-list-item">
+                                    <span>Laura White</span>
+                                    <span>laura.w@example.com</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
         </div>
     </div>
+    <!-- Script for dynamic content (e.g., fetching user data) -->
+    <script src="js/admin_dashboard.js"></script>
 </body>
-</html> 
+</html>

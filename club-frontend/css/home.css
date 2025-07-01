@@ -3,9 +3,19 @@
     This file contains custom CSS rules for the Leisure Sport Club homepage.
 */
 
+/* Add global box-sizing to prevent overflow from padding/margins */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background-color: #f0f2f5; /* A slightly lighter gray background to match the screenshot */
+    overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 /* Custom styling for the hero section, now containing an image tag */
@@ -19,11 +29,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 650px;
+    min-height: 650px;
+    width: 100%; /* Changed from 100vw */
     color: #fff;
     overflow: hidden;
-    width: 100%;
     z-index: 0;
+    max-width: 100vw;
 }
 
 /* Overlay for the hero image */
@@ -39,11 +50,12 @@ body {
 }
 
 .hero-image {
-    position: absolute;
-    inset: 0;
+    max-width: 100vw;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    position: absolute;
+    inset: 0;
     z-index: 0;
 }
 
@@ -90,7 +102,7 @@ body {
 
 .hero-title {
     font-family: 'Times New Roman', Times, serif;
-    font-size: 3rem;
+    font-size: 20px;
     font-weight: 700;
     margin-bottom: 1rem;
     letter-spacing: 0.04em;
@@ -140,12 +152,19 @@ body {
 }
 
 .red-section {
-    background: #8C1515;
+    background: #671A1A;
     color: #fff;
     padding: 5rem 1rem;
-    text-align: center;
     width: 100%;
     border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 650px; /* Match hero-section height */
+    text-align: center;
+    max-width: 100vw;
+    overflow-x: hidden;
 }
 
 .red-section-title {
@@ -189,9 +208,11 @@ body {
     background: #fff;
     padding: 4rem 1rem;
     text-align: center;
-    width: 100%;
+    width: 100%; /* Changed from 100vw */
+    max-width: 100%;
     box-shadow: 0 4px 24px rgba(0,0,0,0.08);
     border-radius: 0;
+    overflow-x: hidden;
 }
 
 .info-title {
@@ -273,6 +294,7 @@ body {
     width: 100%;
     box-shadow: 0 4px 24px rgba(0,0,0,0.08);
     border-radius: 0;
+    overflow-x: hidden;
 }
 
 .cta-title {

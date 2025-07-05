@@ -1,0 +1,25 @@
+/* style.css */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #671A1A; /* A deep red similar to the example */
+}
+
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0e0c1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6b1420;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a1018;
+}

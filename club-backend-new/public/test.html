@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Club Membership</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        pre {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Frontend API Configuration Test</h1>
+        
+        <div id="configStatus" class="status info">
+            Loading configuration...
+        </div>
+        
+        <div id="apiStatus" class="status info">
+            Click "Test API" to check backend connection...
+        </div>
+        
+        <button onclick="testHealth()">Test API Health</button>
+        <button onclick="testApiEndpoints()">Test API Endpoints</button>
+        <button onclick="clearResults()">Clear Results</button>
+        
+        <div id="results">
+            <h3>Results:</h3>
+            <pre id="output">No tests run yet.</pre>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        // Display configuration information
+        document.addEventListener('DOMContentLoaded', function() {
+            const configDiv = document.getElementById('configStatus');
+            const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+            
+            configDiv.className = 'status success';
+            configDiv.innerHTML = `
+                <strong>Configuration Loaded Successfully!</strong><br>
+                <strong>Environment:</strong> ${isLocalhost ? 'Development (Local)' : 'Production'}<br>
+                <strong>API Base URL:</strong> ${window.API_CONFIG.BASE_URL}<br>
+                <strong>Current Hostname:</strong> ${window.location.hostname}
+            `;
+        });
+
+        async function testHealth() {
+            const output = document.getElementById('output');
+            const apiDiv = document.getElementById('apiStatus');
+            
+            try {
+                apiDiv.className = 'status info';
+                apiDiv.innerHTML = 'Testing API health...';
+                
+                const response = await fetch(window.buildApiUrl('/health'));
+                const data = await response.json();
+                
+                if (response.ok) {
+                    apiDiv.className = 'status success';
+                    apiDiv.innerHTML = '<strong>✅ API Health Check: SUCCESS</strong><br>Backend is responding correctly.';
+                    
+                    output.textContent = `Health Check Response:\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                apiDiv.className = 'status error';
+                apiDiv.innerHTML = `<strong>❌ API Health Check: FAILED</strong><br>Error: ${error.message}`;
+                
+                output.textContent = `Health Check Error:\n${error.message}`;
+            }
+        }
+
+        async function testApiEndpoints() {
+            const output = document.getElementById('output');
+            
+            try {
+                const response = await fetch(window.buildApiUrl('/'));
+                const data = await response.json();
+                
+                output.textContent = `Available API Endpoints:\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                output.textContent = `Error fetching endpoints:\n${error.message}`;
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('output').textContent = 'No tests run yet.';
+            const apiDiv = document.getElementById('apiStatus');
+            apiDiv.className = 'status info';
+            apiDiv.innerHTML = 'Click "Test API" to check backend connection...';
+        }
+    </script>
+</body>
+</html>

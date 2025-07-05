@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy | Leisure Sport Club</title>
+  <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/about.css" /> <!-- Optional custom file -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  </head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <section class="policy-container">
+    <h1>Privacy Policy</h1>
+
+    <p>At Leisure Sport Club, we value your privacy and are committed to protecting your personal information. This Privacy Policy outlines how your information is collected, used, and protected when you interact with our website and services.</p>
+
+    <h2>1. Information We Collect</h2>
+    <p>We may collect the following information when you visit or register on our website:</p>
+    <ul>
+      <li>Name and contact details (e.g. email address, phone number)</li>
+      <li>Billing and shipping address</li>
+      <li>Purchase history and preferences</li>
+      <li>Website usage data through cookies or analytics</li>
+    </ul>
+
+    <h2>2. How We Use Your Information</h2>
+    <p>We use your information to:</p>
+    <ul>
+      <li>Process transactions and fulfill orders</li>
+      <li>Respond to customer service inquiries</li>
+      <li>Send updates, offers, or promotional content</li>
+      <li>Improve our website and services</li>
+    </ul>
+
+    <h2>3. Sharing Your Information</h2>
+    <p>Your information is never sold to third parties. We may share it with trusted service providers (e.g., payment gateways or delivery partners) who assist us in operating our services.</p>
+
+    <h2>4. Data Security</h2>
+    <p>We implement a variety of security measures to maintain the safety of your personal information, including encryption and secure server hosting.</p>
+
+    <h2>5. Cookies</h2>
+    <p>Cookies help us enhance your browsing experience. You can choose to disable cookies via your browser settings, though it may affect site functionality.</p>
+
+    <h2>6. Your Consent</h2>
+    <p>By using our website, you consent to our privacy policy.</p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>We may update this policy from time to time. All changes will be posted on this page with an updated revision date.</p>
+
+    <h2>8. Contact Us</h2>
+    <p>If you have any questions regarding this policy, feel free to contact us at <strong>support@leisuresportclub.com</strong>.</p>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function loadHTML(url, id) {
+        fetch(url)
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById(id).innerHTML = data;
+          })
+          .catch(err => {
+            console.error(`Error loading ${url}:`, err);
+          });
+      }
+      loadHTML('header.html', 'header-placeholder');
+      loadHTML('footer.html', 'footer-placeholder');
+    });
+  </script>
+</body>
+</html>

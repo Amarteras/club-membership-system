@@ -57,6 +57,8 @@
       background-color: #fff;
       text-align: center;
       padding: 20px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
       transition: transform 0.3s, bow-shadow 0.3s;
     }
     .product:hover{

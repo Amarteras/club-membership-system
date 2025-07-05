@@ -4,40 +4,41 @@ use Illuminate\Support\Facades\Route;
 
 // Serve the main frontend application
 Route::get('/', function () {
-    return file_get_contents(public_path('home.html'));
+    $htmlContent = file_get_contents(public_path('home.html'));
+    return response($htmlContent)->header('Content-Type', 'text/html');
 });
 
 // Frontend routes - serve HTML files from public directory
 Route::get('/home', function () {
-    return file_get_contents(public_path('home.html'));
+    return response()->file(public_path('home.html'));
 });
 
 Route::get('/login', function () {
-    return file_get_contents(public_path('login.html'));
+    return response()->file(public_path('login.html'));
 });
 
 Route::get('/register', function () {
-    return file_get_contents(public_path('register.html'));
+    return response()->file(public_path('register.html'));
 });
 
 Route::get('/payment', function () {
-    return file_get_contents(public_path('payment.html'));
+    return response()->file(public_path('payment.html'));
 });
 
 Route::get('/dashboard', function () {
-    return file_get_contents(public_path('dashboard.html'));
+    return response()->file(public_path('dashboard.html'));
 });
 
 Route::get('/admin', function () {
-    return file_get_contents(public_path('admin_dashboard.html'));
+    return response()->file(public_path('admin_dashboard.html'));
 });
 
 Route::get('/admin_dashboard', function () {
-    return file_get_contents(public_path('admin_dashboard.html'));
+    return response()->file(public_path('admin_dashboard.html'));
 });
 
 Route::get('/test-frontend', function () {
-    return file_get_contents(public_path('test.html'));
+    return response()->file(public_path('test.html'));
 });
 
 // Legacy routes for testing
@@ -54,4 +55,9 @@ Route::get('/health', function () {
         'php_version' => phpversion(),
         'laravel_version' => app()->version()
     ]);
+});
+
+// Simple test route
+Route::get('/simple-test', function () {
+    return '<h1>Laravel is working!</h1><p>Environment: ' . app()->environment() . '</p><p>Current time: ' . now() . '</p>';
 });

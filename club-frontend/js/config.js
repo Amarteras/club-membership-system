@@ -1,6 +1,6 @@
 // API Configuration
 // For local development
-const LOCAL_API_URL = 'http://localhost:8000/api';
+const LOCAL_API_URL = 'http://127.0.0.1:8003/api';
 
 // For production (Railway) - update this after backend deployment
 const PRODUCTION_API_URL = 'https://club-membership-system-production.up.railway.app/';

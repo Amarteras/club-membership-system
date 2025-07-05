@@ -3,8 +3,19 @@ services:
     name: club-membership-system
     env: php
     plan: free
-    buildCommand: ./build.sh
-    startCommand: ./start.sh
+    phpVersion: "8.3"
+    buildCommand: |
+      composer install --optimize-autoloader --no-dev
+      touch database/database.sqlite
+      chmod 644 database/database.sqlite
+      chmod -R 755 storage bootstrap/cache
+      php artisan config:cache
+      php artisan route:cache
+      php artisan view:cache
+    startCommand: |
+      php artisan migrate --force
+      php artisan db:seed --force
+      php artisan serve --host=0.0.0.0 --port=$PORT
     envVars:
       - key: APP_ENV
         value: production

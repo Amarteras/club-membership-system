@@ -3,7 +3,7 @@
 const LOCAL_API_URL = 'http://localhost:8000/api';
 
 // For production (Railway) - update this after backend deployment
-const PRODUCTION_API_URL = 'https://your-railway-backend-url.railway.app/api';
+const PRODUCTION_API_URL = 'https://club-membership-system-production.up.railway.app/';
 
 // Automatically detect environment
 const API_BASE_URL = window.location.hostname === 'localhost' ? LOCAL_API_URL : PRODUCTION_API_URL;

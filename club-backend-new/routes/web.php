@@ -4,20 +4,41 @@ use Illuminate\Support\Facades\Route;
 
 // Serve the main frontend application
 Route::get('/', function () {
-    return response()->file(public_path('home.html'));
+    $filePath = public_path('home.html');
+    if (file_exists($filePath)) {
+        return response()->file($filePath);
+    }
+    return response()->json([
+        'error' => 'File not found',
+        'path' => $filePath,
+        'public_path' => public_path(),
+        'files' => array_slice(scandir(public_path()), 0, 10)
+    ], 404);
 });
 
 // Frontend routes - serve HTML files from public directory
 Route::get('/home', function () {
-    return response()->file(public_path('home.html'));
+    $filePath = public_path('home.html');
+    if (file_exists($filePath)) {
+        return response()->file($filePath);
+    }
+    return response()->json(['error' => 'home.html not found', 'path' => $filePath], 404);
 });
 
 Route::get('/login', function () {
-    return response()->file(public_path('login.html'));
+    $filePath = public_path('login.html');
+    if (file_exists($filePath)) {
+        return response()->file($filePath);
+    }
+    return response()->json(['error' => 'login.html not found', 'path' => $filePath], 404);
 });
 
 Route::get('/register', function () {
-    return response()->file(public_path('register.html'));
+    $filePath = public_path('register.html');
+    if (file_exists($filePath)) {
+        return response()->file($filePath);
+    }
+    return response()->json(['error' => 'register.html not found', 'path' => $filePath], 404);
 });
 
 Route::get('/payment', function () {

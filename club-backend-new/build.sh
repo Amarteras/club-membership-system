@@ -2,6 +2,12 @@
 
 echo "🔧 Starting build process..."
 
+# Install PHP and required extensions
+echo "📦 Installing PHP and Composer..."
+apt-get update -qq
+apt-get install -y php8.3 php8.3-cli php8.3-common php8.3-sqlite3 php8.3-mbstring php8.3-xml php8.3-curl php8.3-zip
+curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
 # Install dependencies
 echo "📦 Installing Composer dependencies..."
 composer install --optimize-autoloader --no-dev

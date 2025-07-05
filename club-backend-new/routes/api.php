@@ -17,10 +17,37 @@ use App\Http\Controllers\Api\BookingController;
 |
 */
 
-// Public routes
-Route::get('/health', function () {
-    return response()->json(['status' => 'healthy', 'timestamp' => now()]);
+// Base API route - shows available endpoints
+Route::get('/', function () {
+    return response()->json([
+        'message' => 'Club Membership System API',
+        'version' => '1.0',
+        'status' => 'active',
+        'endpoints' => [
+            'health' => '/api/health',
+            'auth' => [
+                'register' => 'POST /api/register',
+                'login' => 'POST /api/login'
+            ],
+            'resources' => [
+                'memberships' => '/api/memberships',
+                'members' => '/api/members',
+                'users' => '/api/users'
+            ]
+        ],
+        'documentation' => 'https://github.com/balqisstudy/club-membership-system'
+    ]);
 });
+
+// Health check endpoint
+Route::get('/health', function () {
+    return response()->json([
+        'status' => 'healthy',
+        'timestamp' => now()->toISOString()
+    ]);
+});
+
+// Public routes
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/memberships', [UserController::class, 'memberships']);

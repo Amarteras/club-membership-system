@@ -1,17 +1,8 @@
-[phases.setup]
-nixPkgs = ['php82', 'nginx', 'nodejs_18', 'npm']
-
-[phases.install]
-cmds = [
-    'composer install --no-dev --optimize-autoloader',
-    'npm install --production'
-]
-
 [phases.build]
 cmds = [
     'composer install --no-dev --optimize-autoloader',
     'php artisan config:cache',
-    'php artisan route:cache',
+    'php artisan route:cache', 
     'php artisan view:cache',
     'php artisan migrate --force',
     'php artisan storage:link'

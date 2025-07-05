@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Models\Membership;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -10,9 +11,6 @@ use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
-    /**
-     * Get user profile.
-     */
     public function profile(Request $request)
     {
         $user = $request->user();
@@ -33,9 +31,6 @@ class UserController extends Controller
         ]);
     }
 
-    /**
-     * Update user profile.
-     */
     public function updateProfile(Request $request)
     {
         $user = $request->user();
@@ -54,9 +49,7 @@ class UserController extends Controller
         }
 
         try {
-            // Handle profile picture upload
             if ($request->hasFile('profile_picture')) {
-                // Delete old profile picture if exists
                 if ($user->profile_picture) {
                     Storage::disk('public')->delete($user->profile_picture);
                 }
@@ -68,7 +61,6 @@ class UserController extends Controller
                 $user->profile_picture = $profilePicturePath;
             }
 
-            // Update other fields
             if ($request->has('name')) {
                 $user->name = $request->name;
             }
@@ -87,7 +79,6 @@ class UserController extends Controller
                     ]
                 ]
             ]);
-
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
@@ -97,9 +88,6 @@ class UserController extends Controller
         }
     }
 
-    /**
-     * Get available memberships.
-     */
     public function memberships()
     {
         $memberships = Membership::all();
@@ -112,126 +100,144 @@ class UserController extends Controller
         ]);
     }
 
-    /**
-     * Admin dashboard endpoint.
-     */
     public function adminDashboard(Request $request)
     {
         $user = $request->user();
+
         if (!$user || !$user->is_admin) {
-            return response()->json(['message' => 'Forbidden'], 403);
+            return response()->json(['success' => false, 'message' => 'Forbidden'], 403);
         }
+
+        $allUsers = User::select('id', 'name', 'email', 'is_admin')->get();
+
+        $tiers = [
+            'Gold' => [],
+            'Silver' => [],
+            'Bronze' => [],
+        ];
+
+        foreach ($allUsers as $u) {
+            $activeMembership = $u->membership;
+            if ($activeMembership && $activeMembership->membership) {
+                $tier = $activeMembership->membership->type;
+                $tiers[$tier][] = [
+                    'id' => $u->id,
+                    'name' => $u->name,
+                    'email' => $u->email,
+                ];
+            }
+        }
+
         return response()->json([
-            'message' => 'Welcome to the admin dashboard',
+            'success' => true,
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
                 'is_admin' => $user->is_admin,
             ],
+            'all_users' => $allUsers,
+            'users_by_tier' => $tiers
         ]);
     }
 
-    /**
-     * Admin: List all users
-     */
     public function index(Request $request)
     {
         $user = $request->user();
         if (!$user || !$user->is_admin) {
             return response()->json(['message' => 'Forbidden'], 403);
         }
-        $users = \App\Models\User::all();
+        $users = User::all();
         return response()->json(['success' => true, 'data' => $users]);
     }
 
-    /**
-     * Admin: Show a single user
-     */
     public function show(Request $request, $id)
     {
         $user = $request->user();
         if (!$user || !$user->is_admin) {
             return response()->json(['message' => 'Forbidden'], 403);
         }
-        $target = \App\Models\User::find($id);
+        $target = User::find($id);
         if (!$target) {
             return response()->json(['message' => 'User not found'], 404);
         }
         return response()->json(['success' => true, 'data' => $target]);
     }
 
-    /**
-     * Admin: Create a new user
-     */
     public function store(Request $request)
     {
         $user = $request->user();
         if (!$user || !$user->is_admin) {
             return response()->json(['message' => 'Forbidden'], 403);
         }
+
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
             'is_admin' => 'boolean',
         ]);
+
         if ($validator->fails()) {
             return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
         }
+
         $data = $validator->validated();
         $data['password'] = bcrypt($data['password']);
-        $newUser = \App\Models\User::create($data);
+        $newUser = User::create($data);
+
         return response()->json(['success' => true, 'data' => $newUser], 201);
     }
 
-    /**
-     * Admin: Update a user
-     */
     public function update(Request $request, $id)
     {
         $user = $request->user();
         if (!$user || !$user->is_admin) {
             return response()->json(['message' => 'Forbidden'], 403);
         }
-        $target = \App\Models\User::find($id);
+
+        $target = User::find($id);
         if (!$target) {
             return response()->json(['message' => 'User not found'], 404);
         }
+
         $validator = Validator::make($request->all(), [
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|string|email|max:255|unique:users,email,' . $id,
             'password' => 'sometimes|string|min:8',
             'is_admin' => 'sometimes|boolean',
         ]);
+
         if ($validator->fails()) {
             return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
         }
+
         $data = $validator->validated();
         if (isset($data['password'])) {
             $data['password'] = bcrypt($data['password']);
         }
+
         $target->update($data);
         return response()->json(['success' => true, 'data' => $target]);
     }
 
-    /**
-     * Admin: Delete a user
-     */
     public function destroy(Request $request, $id)
     {
         $user = $request->user();
         if (!$user || !$user->is_admin) {
             return response()->json(['message' => 'Forbidden'], 403);
         }
-        $target = \App\Models\User::find($id);
+
+        $target = User::find($id);
         if (!$target) {
             return response()->json(['message' => 'User not found'], 404);
         }
+
         if ($target->id == $user->id) {
             return response()->json(['message' => 'You cannot delete yourself.'], 403);
         }
+
         $target->delete();
         return response()->json(['success' => true, 'message' => 'User deleted.']);
     }
-} 
+}

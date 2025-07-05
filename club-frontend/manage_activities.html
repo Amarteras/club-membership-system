@@ -1,10 +1,9 @@
-<!-- Updated admin_dashboard.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Admin Dashboard - Club Membership</title>
+  <title>Manage Activities - Club Admin</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
@@ -37,10 +36,10 @@
       <nav class="main-nav">
         <ul>
           <li><a href="admin_dashboard.html" class="nav-item active"><i class="fas fa-home nav-icon"></i> Dashboard</a></li>
+          <li><a href="admin_profile.html" class="nav-item"><i class="fas fa-user nav-icon"></i> Profile</a></li>
+          <li><a href="manage_user.html" class="nav-item"><i class="fas fa-users nav-icon"></i> Manage Users</a></li>
           <li><a href="manage_activities.html" class="nav-item"><i class="fas fa-clipboard nav-icon"></i> Manage Activities</a></li>
           <li><a href="#" class="nav-item"><i class="fas fa-tag nav-icon"></i> Products</a></li>
-          <li><a href="#" class="nav-item"><i class="fas fa-users nav-icon"></i> Members</a></li>
-          <li><a href="admin_profile.html" class="nav-item"><i class="fas fa-user nav-icon"></i> Profile</a></li>
           <li><a href="#" id="logoutLink" class="nav-item"><i class="fas fa-sign-out-alt nav-icon"></i> Logout</a></li>
         </ul>
       </nav>
@@ -49,49 +48,43 @@
     <!-- Main Content -->
     <div class="main-content-area">
       <header class="dashboard-header">
-        <h1>Admin Dashboard</h1>
+        <h1>Manage Activities</h1>
       </header>
 
       <main class="dashboard-main">
         <div class="welcome-section">
-          <h2>Welcome, <span id="adminName">Admin</span>!</h2>
-          <p>Email: <span id="adminEmail">admin@club.com</span></p>
+          <h2>Activities</h2>
+          <button id="addActivityBtn">+ Add Activity</button>
         </div>
 
-        <div class="dashboard-grid">
-          <div class="dashboard-card">
-            <h3>Admin Actions</h3>
-            <ul>
-              <li><a href="manage_user.html" id="manageUsers">Manage Users</a></li>
-              <li><a href="#" id="viewReports">View Reports</a></li>
-            </ul>
-          </div>
-
-          <div class="dashboard-card">
-            <h3>System Info</h3>
-            <div id="systemInfo">
-              <p>Loading system info...</p>
-            </div>
-          </div>
-
-          <div class="dashboard-card">
-            <h3>All Registered Users</h3>
-            <div id="allUsersList" class="user-list-section">
-              <!-- Will be populated by JS -->
-            </div>
-          </div>
-
-          <div class="dashboard-card">
-            <h3>Users by Membership Tier</h3>
-            <div id="usersByTier" class="user-list-section">
-              <!-- Will be populated by JS -->
-            </div>
+        <div class="dashboard-card">
+          <h3>Activity List</h3>
+          <div id="activitiesContainer">
+            <p>Loading activities...</p>
           </div>
         </div>
       </main>
     </div>
   </div>
 
-  <script src="js/admin_dashboard.js"></script>
+  <!-- Modal for Add/Edit Activity -->
+  <div id="activityModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h3 id="modalTitle">Add Activity</h3>
+      <form id="activityForm">
+        <input type="hidden" name="id" id="activityId" />
+        <label>Title:</label>
+        <input type="text" name="title" id="activityTitle" required />
+        <label>Description:</label>
+        <textarea name="description" id="activityDesc" required></textarea>
+        <label>Date:</label>
+        <input type="date" name="date" id="activityDate" required />
+        <button type="submit">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/manage_activities.js"></script>
 </body>
 </html>

@@ -2,6 +2,11 @@
 
 echo "🚀 Starting Laravel application..."
 
+# Create database file if it doesn't exist
+echo "🗄️ Ensuring SQLite database exists..."
+touch database/database.sqlite
+chmod 644 database/database.sqlite
+
 # Wait for database to be ready
 echo "⏳ Waiting for database connection..."
 until php artisan tinker --execute="DB::connection()->getPdo();" 2>/dev/null; do

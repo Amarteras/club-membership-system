@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Schedule - Leisure Sport Club</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <main class="max-w-2xl mx-auto w-full py-16 px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Your Booked Activities</h1>
+        <div id="scheduleList" class="bg-white p-6 rounded shadow-md"></div>
+        <div id="scheduleMessage" class="mt-4 text-center"></div>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script>
+    const API_BASE_URL = 'http://localhost:8000/api';
+    // Load header and footer
+    document.addEventListener('DOMContentLoaded', function() {
+        function loadHTML(url, elementId) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => { document.getElementById(elementId).innerHTML = html; });
+        }
+        loadHTML('header.html', 'header-placeholder');
+        loadHTML('footer.html', 'footer-placeholder');
+        loadSchedule();
+    });
+    function loadSchedule() {
+        const token = localStorage.getItem('auth_token');
+        const scheduleList = document.getElementById('scheduleList');
+        const scheduleMessage = document.getElementById('scheduleMessage');
+        if (!token) {
+            window.location.href = 'login.html';
+            return;
+        }
+        scheduleList.innerHTML = '<p>Loading your bookings...</p>';
+        fetch(`${API_BASE_URL}/bookings`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            let html = '';
+            if (data.success && data.data.length > 0) {
+                data.data.forEach(booking => {
+                    html += `
+                        <div class="activity-item flex justify-between items-center border-b py-2">
+                            <div>
+                                <strong>${booking.activity}</strong><br>
+                                <small>${booking.date} at ${booking.time} for ${booking.duration} hour(s)</small>
+                            </div>
+                            <button class="cancel-btn bg-red-600 text-white px-3 py-1 rounded" data-id="${booking.id}">Cancel</button>
+                        </div>
+                    `;
+                });
+            } else {
+                html = '<p>No bookings found.</p>';
+            }
+            scheduleList.innerHTML = html;
+            document.querySelectorAll('.cancel-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to cancel this booking?')) {
+                        cancelBooking(this.getAttribute('data-id'));
+                    }
+                });
+            });
+        })
+        .catch(() => {
+            scheduleList.innerHTML = '<p style="color:red;">Failed to load bookings.</p>';
+        });
+    }
+    function cancelBooking(id) {
+        const token = localStorage.getItem('auth_token');
+        const scheduleMessage = document.getElementById('scheduleMessage');
+        fetch(`${API_BASE_URL}/bookings/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                scheduleMessage.innerHTML = '<span style="color:green;">Booking cancelled.</span>';
+                loadSchedule();
+            } else {
+                scheduleMessage.innerHTML = '<span style="color:red;">Failed to cancel booking.</span>';
+            }
+        })
+        .catch(() => {
+            scheduleMessage.innerHTML = '<span style="color:red;">Failed to cancel booking.</span>';
+        });
+    }
+    </script>
+</body>
+</html> 

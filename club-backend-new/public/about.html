@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Leisure Sport Club</title>
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/about.css" /> <!-- Optional custom file -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <section class="about-hero-section">
+    <h1 class="about-hero-title">About Us</h1>
+    <p class="about-hero-subtitle">Where Wellness Meets Community</p>
+  </section>
+
+  <section class="about-content">
+    <div class="about-text-wrapper">
+      <h2>Our Story</h2>
+      <p>
+        Leisure Sport Club is a modern hub for health, recreation, and meaningful connections. We were founded with a simple belief: that everyone deserves a space to move, play, and thrive—physically and mentally. 
+      </p>
+      <p>
+        From swimming pools to archery ranges and equestrian trails, our club offers a wide variety of world-class facilities and expert-led programs. Whether you're an athlete, a family, or someone simply looking for a wellness escape, we are here to support your journey.
+      </p>
+      <p>
+        With strong community values and a passion for active living, Leisure Sport Club is more than just a destination—it's a lifestyle.
+      </p>
+    </div>
+
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function loadHTML(url, elementId) {
+        fetch(url)
+          .then((res) => res.text())
+          .then((html) => (document.getElementById(elementId).innerHTML = html))
+          .catch((err) => console.error('Failed to load', elementId));
+      }
+      loadHTML('header.html', 'header-placeholder');
+      loadHTML('footer.html', 'footer-placeholder');
+    });
+  </script>
+</body>
+</html>

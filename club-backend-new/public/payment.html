@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulated Payment - Club Membership</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/register.css" />
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <div class="container">
+        <div class="right-panel">
+            <h1>Payment</h1>
+            <div id="registrationSummary" class="confirmation-box"></div>
+            <form id="paymentForm">
+                <label for="card_number">Card Number</label>
+                <input type="text" id="card_number" name="card_number" placeholder="1234 5678 9012 3456" required maxlength="19" pattern="[0-9 ]{19}">
+                <label for="expiry">Expiry Date</label>
+                <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required maxlength="5" pattern="[0-9]{2}/[0-9]{2}">
+                <label for="cvc">CVC</label>
+                <input type="text" id="cvc" name="cvc" placeholder="123" required maxlength="3" pattern="[0-9]{3}">
+                <button type="submit" class="login-btn">Pay & Complete Registration</button>
+            </form>
+        </div>
+    </div>
+    <div id="footer-placeholder"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function loadHTML(url, elementId) {
+            fetch(url)
+                .then(response => {
+                if (!response.ok) {
+                    console.error('Network response was not ok for ' + url + ': ' + response.statusText);
+                    document.getElementById(elementId).innerHTML = '<p style="color:red; text-align:center;">Failed to load ' + url + '. Please ensure the file exists in the same directory.</p>';
+                    throw new Error('Failed to load ' + url);
+                }
+                return response.text();
+                })
+                .then(html => {
+                // Remove any existing header/footer before inserting new one
+                const container = document.getElementById(elementId);
+                if (container) {
+                    container.innerHTML = '';
+                    container.innerHTML = html;
+                }
+                })
+                .catch(error => {
+                console.error('Error loading ' + url + ':', error);
+                const placeholder = document.getElementById(elementId);
+                if (placeholder && !placeholder.innerHTML.includes('Failed to load')) {
+                    placeholder.innerHTML = '<p style="color:red; text-align:center;">Error loading ' + url + '.</p>';
+                }
+                });
+            }
+            loadHTML('header.html', 'header-placeholder');
+            loadHTML('footer.html', 'footer-placeholder');
+        });
+    </script>
+    <script src="js/payment.js"></script>
+</body>
+</html>

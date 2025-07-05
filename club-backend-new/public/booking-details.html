@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Details - Leisure Sport Club</title>
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <main class="max-w-lg mx-auto w-full py-16 px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Booking Details</h1>
+        <div id="activityName" class="text-xl font-semibold text-center mb-6"></div>
+        <form id="bookingForm" class="bg-white p-6 rounded shadow-md">
+            <div class="mb-4">
+                <label for="date" class="block font-medium mb-1">Date</label>
+                <input type="date" id="date" name="date" class="w-full border rounded px-3 py-2" required>
+            </div>
+            <div class="mb-4">
+                <label for="time" class="block font-medium mb-1">Time</label>
+                <input type="time" id="time" name="time" class="w-full border rounded px-3 py-2" required>
+            </div>
+            <div class="mb-4">
+                <label for="duration" class="block font-medium mb-1">Duration (hours)</label>
+                <input type="number" id="duration" name="duration" min="1" max="8" class="w-full border rounded px-3 py-2" required>
+            </div>
+            <button type="submit" class="w-full bg-[#671A1A] text-white py-2 rounded font-semibold">Confirm Booking</button>
+        </form>
+        <div id="bookingResult" class="mt-6 text-center"></div>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script>
+    // Load header and footer
+    document.addEventListener('DOMContentLoaded', function() {
+        function loadHTML(url, elementId) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => { document.getElementById(elementId).innerHTML = html; });
+        }
+        loadHTML('header.html', 'header-placeholder');
+        loadHTML('footer.html', 'footer-placeholder');
+    });
+    // Get activity from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const activity = urlParams.get('activity');
+    document.getElementById('activityName').textContent = activity ? `Activity: ${activity}` : 'No activity selected';
+    // Booking form submission
+    document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const token = localStorage.getItem('auth_token');
+        if (!token) {
+            window.location.href = 'login.html';
+            return;
+        }
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('time').value;
+        const duration = document.getElementById('duration').value;
+        const res = await fetch('http://localhost:8000/api/bookings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                activity,
+                date,
+                time,
+                duration
+            })
+        });
+        const data = await res.json();
+        if (data.success) {
+            document.getElementById('bookingResult').innerHTML = '<span style="color:green;">Booking confirmed!</span>';
+            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
+        } else {
+            document.getElementById('bookingResult').innerHTML = '<span style="color:red;">Booking failed: ' + (data.message || 'Unknown error') + '</span>';
+        }
+    });
+    </script>
+</body>
+</html> 

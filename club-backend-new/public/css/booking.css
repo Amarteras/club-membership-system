@@ -1,0 +1,160 @@
+/* General body styling */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8F8F8; /* Light gray background for contrast */
+    color: #333; /* Dark gray text for readability */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F8F8F8;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: #A02030; /* Deep red for scrollbar thumb */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #801A26; /* Darker red on hover */
+}
+
+/* Main content area styling */
+main {
+    background-color: #FFFFFF; /* White background for the form container */
+    border-radius: 12px; /* Slightly more rounded corners */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    padding: 2.5rem; /* Increased padding */
+    max-width: 500px; /* Constrain width for better readability on large screens */
+    margin-top: 3rem; /* Add some top margin */
+    margin-bottom: 3rem; /* Add some bottom margin */
+    border: 1px solid #E0E0E0; /* Light border */
+}
+
+/* Heading styles */
+h1 {
+    color: #A02030; /* Deep red for main heading */
+    font-size: 2.5rem; /* Larger font size */
+    margin-bottom: 1.5rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05); /* Subtle text shadow */
+}
+
+/* Activity Name display */
+#activityName {
+    color: #671A1A; /* Darker red for activity name */
+    font-size: 1.5rem;
+    margin-bottom: 2rem; /* More space below activity name */
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed #D0D0D0; /* Dashed separator */
+}
+
+/* Form styling */
+#bookingForm {
+    background-color: #FFFFFF; /* Ensure form background is white */
+    padding: 0; /* Remove padding as it's handled by main */
+    box-shadow: none; /* Remove shadow as it's handled by main */
+}
+
+/* Label styling */
+label {
+    color: #555; /* Slightly lighter text for labels */
+    font-size: 0.95rem; /* Slightly smaller font for labels */
+    margin-bottom: 0.4rem;
+}
+
+/* Input field styling */
+input[type="date"],
+input[type="time"],
+input[type="number"] {
+    border: 1px solid #D0D0D0; /* Light gray border */
+    border-radius: 8px; /* Rounded input fields */
+    padding: 0.75rem 1rem; /* Generous padding */
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: #A02030; /* Red border on focus */
+    box-shadow: 0 0 0 3px rgba(160, 32, 48, 0.2); /* Soft red glow on focus */
+}
+
+/* Confirm Booking button styling */
+button[type="submit"] {
+    background-color: #A02030; /* Deep red button */
+    color: white;
+    padding: 0.9rem 1.5rem; /* Larger padding for button */
+    border-radius: 8px; /* Rounded button */
+    font-size: 1.1rem;
+    font-weight: 600; /* Slightly bolder text */
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: none; /* Remove default button border */
+    box-shadow: 0 4px 10px rgba(160, 32, 48, 0.2); /* Soft shadow for button */
+}
+
+button[type="submit"]:hover {
+    background-color: #801A26; /* Darker red on hover */
+    transform: translateY(-2px); /* Slight lift effect on hover */
+    box-shadow: 0 6px 15px rgba(160, 32, 48, 0.3); /* Enhanced shadow on hover */
+}
+
+button[type="submit"]:active {
+    transform: translateY(0); /* Press down effect */
+    box-shadow: 0 2px 5px rgba(160, 32, 48, 0.2); /* Smaller shadow on active */
+}
+
+/* Booking Result message styling */
+#bookingResult {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: #F0F0F0; /* Light background for messages */
+}
+
+#bookingResult span[style="color:green;"] {
+    color: #28A745; /* Green for success messages */
+    background-color: #E6F7ED;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+}
+
+#bookingResult span[style="color:red;"] {
+    color: #DC3545; /* Red for error messages */
+    background-color: #FDE9EB;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 640px) {
+    main {
+        padding: 1.5rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    #activityName {
+        font-size: 1.25rem;
+    }
+
+    button[type="submit"] {
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+    }
+}

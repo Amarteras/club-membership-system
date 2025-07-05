@@ -1,0 +1,297 @@
+/* css/footer.css */
+html, body {
+    margin: 0; /* IMPORTANT: Removes default browser margin */
+    padding: 0; /* IMPORTANT: Removes default browser padding */
+    width: 100%; /* Ensure they take full width */
+    height: 100%; /* Ensure they take full height */
+    overflow-x: hidden; /* Prevents horizontal scrollbar if elements slightly exceed width */
+    box-sizing: border-box; /* Include padding/border in element's total width */
+}
+
+/* Footer Container */
+.footer-container {
+    background-color: #4F4F4F;
+    color: #C0C0C0;
+    /* Adjusted padding: 20px top, 60px sides, 20px bottom for better vertical distribution */
+    padding: 20px 60px 20px 60px;
+    width: 100%; /* Ensure it spans the full width of its parent */
+    margin: 0; /* Remove any default margins */
+    box-shadow: none;
+    border-radius: 0;
+    position: relative;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-sizing: border-box; /* Include padding in the element's total width */
+}
+
+/* Footer Top Section */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #757575;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #E0E0E0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.newsletter-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+}
+
+.newsletter-form .input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.newsletter-form .envelope-icon {
+    position: absolute;
+    left: 12px;
+    color: #999999;
+    font-size: 0.9em;
+}
+
+.newsletter-form input[type="email"] {
+  background-color: #616161;
+  border: 1px solid #757575;
+  padding: 10px 10px 10px 35px;
+  border-radius: 4px;
+  color: #E0E0E0;
+  font-size: 0.9em;
+  width: 200px;
+  max-width: 100%;
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.newsletter-form input[type="email"]::placeholder {
+    color: #999999;
+}
+
+.newsletter-form input[type="email"]:focus {
+    border-color: #E0E0E0;
+}
+
+.subscribe-button {
+  background-color: #8B0000;
+  color: #ffffff;
+  padding: 10px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+  width: 140px; /* Match input width */
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.subscribe-button:hover {
+    background-color: #700000;
+}
+
+/* Footer Middle Section - Columns */
+.footer-middle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+    padding-top: 10px;
+}
+
+.footer-column h4 {
+    font-size: 1em;
+    font-weight: 700;
+    color: #E0E0E0;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none; /* Remove bullet points */
+    padding: 0; /* Remove default padding */
+    margin: 0; /* Remove default margin */
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+    text-decoration: none; /* Remove underline */
+    color: #C0C0C0;
+    font-size: 0.9em;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #ffffff;
+}
+
+.app-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.app-button img {
+    width: 120px;
+    height: 40px;
+    border-radius: 4px;
+    display: block;
+}
+
+.join-us p {
+    font-size: 1em;
+    font-weight: 700;
+    color: #E0E0E0;
+    margin-bottom: 10px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 1.2em;
+}
+
+.social-icons a {
+    color: #C0C0C0;
+    transition: color 0.3s ease;
+    text-decoration: none; /* Remove underline */
+}
+
+.social-icons a:hover {
+    color: #ffffff;
+}
+
+/* Footer Bottom Section */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Ensures vertical centering of items */
+    padding-top: 25px;
+    border-top: 1px solid #757575;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-bottom .copyright {
+  font-size: 0.85em;
+  margin: 0; /* Removed auto margin to allow flexbox to control positioning */
+  color: #A0A0A0;
+  text-align: center; /* Align to left within its flex item */
+  /* Removed flex: 1; to give explicit control */
+}
+
+.footer-bottom .bottom-links {
+    display: flex; /* Ensure links are flexible */
+    flex-wrap: wrap; /* Allow links to wrap on small screens */
+    justify-content: flex-end; /* Align links to the right */
+    gap: 20px; /* Use gap for spacing between links */
+}
+
+.footer-bottom .bottom-links a {
+    font-size: 0.85em;
+    /* Removed margin-left to use gap property */
+    color: #C0C0C0;
+    transition: color 0.3s ease;
+    text-decoration: none; /* Remove underline */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .footer-container {
+        padding: 30px 40px;
+    }
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .newsletter-form {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .newsletter-form input[type="email"] {
+        width: calc(100% - 95px);
+    }
+    .footer-middle {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 25px;
+    }
+    .footer-column, .join-us, .social-icons {
+        text-align: center;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-bottom .copyright {
+        text-align: center; /* Center copyright on smaller screens */
+    }
+    .footer-bottom .bottom-links {
+        margin-top: 10px;
+        justify-content: center; /* Center links on smaller screens */
+        gap: 8px; /* Adjust gap for smaller screens */
+    }
+    .footer-bottom .bottom-links a {
+        margin: 0; /* Reset margin for smaller screens to use gap */
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        padding: 25px 25px;
+    }
+    .footer-top {
+        align-items: center;
+    }
+    .newsletter-form {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .newsletter-form input[type="email"] {
+        width: 100%;
+        padding: 10px 15px;
+    }
+    .newsletter-form .envelope-icon {
+        left: 15px;
+    }
+    .subscribe-button {
+        width: 100%;
+    }
+    .footer-middle {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .app-buttons {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .app-button img {
+        width: 100px;
+        height: 35px;
+    }
+}

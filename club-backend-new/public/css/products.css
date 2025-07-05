@@ -1,0 +1,134 @@
+/*Products page styles */
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background-color: #fff;
+    }
+    header {
+      background-color: #000;
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .search-cart {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-cart input {
+      padding: 5px;
+    }
+    .section-title {
+      text-align: center;
+      background-color: #6e1e1e;
+      color: #fff;
+      padding: 20px 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .products {
+      background-color: #6e1e1e;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      padding: 40px;
+      justify-items: center;
+    }
+    .product {
+      background-color: #fff;
+      text-align: center;
+      padding: 20px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      transition: transform 0.3s, bow-shadow 0.3s;
+    }
+    .product:hover{
+      transform: translateY(-5px);
+      box-shadow:0 8px 20px rgba (0,0,0, 0.2);
+    }
+    .product img {
+      max-width: 100%;
+      height: auto;
+    }
+    .product .price {
+      margin: 10px 0;
+      font-weight: bold;
+    }
+    .product button {
+      background-color: #6e1e1e;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .reviews {
+      background-color: #6e1e1e;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .reviews h3 {
+      margin-bottom: 20px;
+    }
+    .testimonial {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+    .testimonial blockquote {
+      max-width: 300px;
+    }
+    .newsletter {
+      background-color: #1a1a1a;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+    .newsletter input[type="email"] {
+      padding: 10px;
+      width: 300px;
+      margin-top: 10px;
+    }
+    .footer {
+      background-color: #000;
+      color: #fff;
+      padding: 40px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .footer div {
+      max-width: 300px;
+    }
+    .footer h4 {
+      margin-bottom: 15px;
+    }
+    .footer ul {
+      list-style: none;
+    }
+    .footer ul li {
+      margin-bottom: 5px;
+    }
+    .footer ul li a {
+      text-decoration: none;
+      color: #fff;
+    }

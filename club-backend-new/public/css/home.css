@@ -1,0 +1,459 @@
+/*
+    home.css
+    This file contains custom CSS rules for the Leisure Sport Club homepage.
+*/
+
+/* Add global box-sizing to prevent overflow from padding/margins */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+
+html {
+    overflow-x: hidden;
+}
+.about-section {
+  background-color: #fff;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-container {
+  max-width: 900px;
+  text-align: center;
+}
+
+.about-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  font-family: 'Inter', sans-serif;
+  color: #111;
+}
+
+.about-paragraph {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Scrollbar styles (keep these in style.css) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: #6b1420;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #5a1018;
+}
+.collection-section {
+  padding: 60px 20px;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+.collection-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  font-family: 'Inter', sans-serif;
+  color: #222;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.collection-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.collection-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.collection-item:hover img {
+  transform: scale(1.05);
+}
+
+.collection-item .overlay {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  width: 100%;
+  padding: 15px 0;
+  font-size: 18px;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* Custom styling for the hero section, now containing an image tag */
+.hero-section-with-image {
+    position: relative; /* Ensure child elements are positioned relative to this */
+    z-index: 0; /* Ensures the overlay and content sit on top */
+}
+
+.hero-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 650px;
+    width: 100%; /* Changed from 100vw */
+    color: #fff;
+    overflow: hidden;
+    z-index: 0;
+    max-width: 100vw;
+}
+
+/* Overlay for the hero image */
+.hero-section-with-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #671A1A; /* Darker overlay */
+    z-index: 1; /* Make sure it's above the image but below the text */
+}
+
+.hero-image {
+    max-width: 100vw;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+/* Custom styling for the video placeholder */
+.video-placeholder {
+    background-color: #e0e0e0; /* Lighter gray for the video box */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 380px; /* Adjusted height for the placeholder */
+    max-width: 700px; /* Max width for the video box */
+    width: 100%;
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 10px -2px rgba(0, 0, 0, 0.05); /* Stronger shadow */
+}
+
+.video-icon {
+    font-size: 6rem; /* Larger icon */
+    color: #9e9e9e; /* Muted gray for the icon */
+    opacity: 0.8;
+}
+
+/* Font for navigation text: Fanwood Text */
+.font-fanwood-text {
+    font-family: 'Fanwood Text', serif !important;
+}
+
+/* Font for "Grace. Glory. Game.": Gwendolyn */
+.font-gwendolyn {
+    font-family: 'Gwendolyn', cursive !important;
+}
+
+/* Font for "LEISURE SPORT CLUB" and "WELCOME TO THE LEISURE CLUB": Times New Roman */
+.font-times-new-roman {
+    font-family: 'Times New Roman', Times, serif !important;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+@media (min-width: 768px) {
+    .hero-title { font-size: 4rem; }
+}
+
+.hero-subtitle {
+    font-family: 'Gwendolyn', cursive;
+    font-size: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: #e5e5e5;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+@media (min-width: 768px) {
+    .hero-subtitle { font-size: 2.5rem; }
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.scroll-link {
+    color: #fff;
+    font-size: 3rem;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+    animation: bounce 2s infinite;
+}
+
+.scroll-link:hover {
+    opacity: 1;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.red-section {
+    background: #671A1A;
+    color: #fff;
+    padding: 5rem 1rem;
+    width: 100%;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 650px; /* Match hero-section height */
+    text-align: center;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+.red-section-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+@media (min-width: 768px) {
+    .red-section-title { font-size: 30px; }
+}
+
+.red-section-video-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+}
+
+.video-placeholder {
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 380px;
+    max-width: 700px;
+    width: 100%;
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+}
+
+.video-icon {
+    font-size: 6rem;
+    color: #9e9e9e;
+    opacity: 0.8;
+}
+
+.info-section {
+    background: #fff;
+    padding: 4rem 1rem;
+    text-align: center;
+    width: 100%; /* Changed from 100vw */
+    max-width: 100%;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border-radius: 0;
+    overflow-x: hidden;
+}
+
+.info-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #22223b;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .info-title { font-size: 2.5rem; }
+}
+
+.info-desc {
+    color: #666;
+    margin-bottom: 4rem;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+
+.info-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 0 1rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .info-stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1024px) {
+    .info-stats-grid { grid-template-columns: 1fr 1fr 1fr 1fr; }
+}
+
+.info-stat {
+    background: #f8fafc;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.info-stat:hover {
+    transform: scale(1.05);
+}
+
+.info-stat-icon {
+    color: #B31B1B;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #22223b;
+}
+
+.info-stat-label {
+    color: #666;
+    font-size: 1.125rem;
+    margin-top: 0.5rem;
+}
+
+.cta-section {
+    background: #fff;
+    padding: 4rem 1rem;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border-radius: 0;
+    overflow-x: hidden;
+}
+
+.cta-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #22223b;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .cta-title { font-size: 2.5rem; }
+}
+
+.cta-desc {
+    color: #666;
+    margin-bottom: 4rem;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+
+.cta-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .cta-buttons {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+}
+
+.cta-btn-primary {
+    background: #B31B1B;
+    color: #fff;
+    padding: 1rem 2.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1.125rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: background 0.3s;
+}
+
+.cta-btn-primary:hover {
+    background: #7a1616;
+}
+
+.cta-btn-secondary {
+    border: 2px solid #B31B1B;
+    color: #B31B1B;
+    padding: 1rem 2.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1.125rem;
+    background: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: background 0.3s;
+}
+
+.cta-btn-secondary:hover {
+    background: #fbeaea;
+}

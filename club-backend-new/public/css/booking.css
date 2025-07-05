@@ -9,22 +9,7 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
-
-/* Custom scrollbar for better aesthetics */
-::-webkit-scrollbar {
-    width: 8px;
-}
-::-webkit-scrollbar-track {
-    background: #F8F8F8;
-    border-radius: 10px;
-}
-::-webkit-scrollbar-thumb {
-    background: #A02030; /* Deep red for scrollbar thumb */
-    border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #801A26; /* Darker red on hover */
-}
+/* (Scrollbar styles removed as requested; use only in style.css) */
 
 /* Main content area styling */
 main {

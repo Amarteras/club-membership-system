@@ -2,10 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 
+// Simple test route
+Route::get('/simple-test', function () {
+    return '<h1>Laravel is working!</h1><p>Environment: ' . app()->environment() . '</p><p>Current time: ' . now() . '</p>';
+});
+
 // Serve the main frontend application
 Route::get('/', function () {
-    $htmlContent = file_get_contents(public_path('home.html'));
-    return response($htmlContent)->header('Content-Type', 'text/html');
+    return '<h1>Frontend Loading...</h1><p>This is a test to verify Laravel is working.</p><p><a href="/api/health">Check API Health</a></p>';
 });
 
 // Frontend routes - serve HTML files from public directory
@@ -55,9 +59,4 @@ Route::get('/health', function () {
         'php_version' => phpversion(),
         'laravel_version' => app()->version()
     ]);
-});
-
-// Simple test route
-Route::get('/simple-test', function () {
-    return '<h1>Laravel is working!</h1><p>Environment: ' . app()->environment() . '</p><p>Current time: ' . now() . '</p>';
 });

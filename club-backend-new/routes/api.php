@@ -18,6 +18,19 @@ use App\Http\Controllers\Api\BookingController;
 */
 
 // Public routes
+Route::get('/', function () {
+    return response()->json([
+        'message' => 'Club Membership System API',
+        'status' => 'online',
+        'version' => '1.0',
+        'endpoints' => [
+            'health' => '/api/health',
+            'register' => 'POST /api/register',
+            'login' => 'POST /api/login', 
+            'memberships' => '/api/memberships'
+        ]
+    ]);
+});
 Route::get('/health', function () {
     return response()->json(['status' => 'healthy', 'timestamp' => now()]);
 });

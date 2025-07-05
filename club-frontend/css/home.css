@@ -8,6 +8,7 @@
     box-sizing: border-box;
 }
 
+
 html {
     overflow-x: hidden;
 }
@@ -39,10 +40,20 @@ html {
   font-family: 'Inter', sans-serif;
 }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: #f0f2f5; /* A slightly lighter gray background to match the screenshot */
-    overflow-x: hidden; /* Prevent horizontal scroll */
+/* Scrollbar styles (keep these in style.css) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: #6b1420;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #5a1018;
 }
 .collection-section {
   padding: 60px 20px;
@@ -249,7 +260,7 @@ body {
 
 .red-section-title {
     font-family: 'Times New Roman', Times, serif;
-    font-size: 2rem;
+    font-size: 30px;
     font-weight: 700;
     margin-bottom: 4rem;
     text-transform: uppercase;
@@ -257,7 +268,7 @@ body {
 }
 
 @media (min-width: 768px) {
-    .red-section-title { font-size: 2.5rem; }
+    .red-section-title { font-size: 30px; }
 }
 
 .red-section-video-wrapper {

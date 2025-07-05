@@ -1,37 +1,28 @@
+/* css/footer.css */
+html, body {
+    margin: 0; /* IMPORTANT: Removes default browser margin */
+    padding: 0; /* IMPORTANT: Removes default browser padding */
+    width: 100%; /* Ensure they take full width */
+    height: 100%; /* Ensure they take full height */
+    overflow-x: hidden; /* Prevents horizontal scrollbar if elements slightly exceed width */
+    box-sizing: border-box; /* Include padding/border in element's total width */
+}
+
+/* Footer Container */
 .footer-container {
     background-color: #4F4F4F;
     color: #C0C0C0;
-    padding: 20px 60px 0 60px; /* Top/side padding, no bottom margin *
-    width: 100vw;
-    margin: 0;
+    /* Adjusted padding: 20px top, 60px sides, 20px bottom for better vertical distribution */
+    padding: 20px 60px 20px 60px;
+    width: 100%; /* Ensure it spans the full width of its parent */
+    margin: 0; /* Remove any default margins */
     box-shadow: none;
     border-radius: 0;
     position: relative;
     left: 0;
     right: 0;
     bottom: 0;
-}
-
-body, html {
-    min-height: 100vh;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    background-color: #F0F0F0;
-    /* Remove centering for webpage layout */
-    justify-content: flex-start;
-    align-items: stretch;
-}
-
-main {
-    flex: 1 0 auto;
-}
-
-.footer-container {
-    margin-top: auto;
+    box-sizing: border-box; /* Include padding in the element's total width */
 }
 
 /* Footer Top Section */
@@ -83,17 +74,11 @@ main {
   border-radius: 4px;
   color: #E0E0E0;
   font-size: 0.9em;
-  width: 130px; 
+  width: 200px;
   max-width: 100%;
   outline: none;
   transition: border-color 0.3s ease;
   box-sizing: border-box;
-
-}
-@media (max-width: 768px) {
-  .newsletter-form input[type="email"] {
-    width: 100%;
-  }
 }
 
 .newsletter-form input[type="email"]::placeholder {
@@ -119,11 +104,6 @@ main {
   max-width: 100%;
   box-sizing: border-box;
 }
-@media (max-width: 768px) {
-  .subscribe-button {
-    width: 100%;
-  }
-}
 
 .subscribe-button:hover {
     background-color: #700000;
@@ -145,11 +125,18 @@ main {
     margin-bottom: 15px;
 }
 
+.footer-column ul {
+    list-style: none; /* Remove bullet points */
+    padding: 0; /* Remove default padding */
+    margin: 0; /* Remove default margin */
+}
+
 .footer-column ul li {
     margin-bottom: 8px;
 }
 
 .footer-column ul li a {
+    text-decoration: none; /* Remove underline */
     color: #C0C0C0;
     font-size: 0.9em;
     transition: color 0.3s ease;
@@ -189,6 +176,7 @@ main {
 .social-icons a {
     color: #C0C0C0;
     transition: color 0.3s ease;
+    text-decoration: none; /* Remove underline */
 }
 
 .social-icons a:hover {
@@ -199,7 +187,7 @@ main {
 .footer-bottom {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: center; /* Ensures vertical centering of items */
     padding-top: 25px;
     border-top: 1px solid #757575;
     flex-wrap: wrap;
@@ -208,21 +196,25 @@ main {
 
 .footer-bottom .copyright {
   font-size: 0.85em;
-  margin: 0 auto;
+  margin: 0; /* Removed auto margin to allow flexbox to control positioning */
   color: #A0A0A0;
-  text-align: center;
-  flex: 1;
+  text-align: center; /* Align to left within its flex item */
+  /* Removed flex: 1; to give explicit control */
+}
+
+.footer-bottom .bottom-links {
+    display: flex; /* Ensure links are flexible */
+    flex-wrap: wrap; /* Allow links to wrap on small screens */
+    justify-content: flex-end; /* Align links to the right */
+    gap: 20px; /* Use gap for spacing between links */
 }
 
 .footer-bottom .bottom-links a {
     font-size: 0.85em;
-    margin-left: 20px;
+    /* Removed margin-left to use gap property */
     color: #C0C0C0;
     transition: color 0.3s ease;
-}
-
-.footer-bottom .bottom-links a:hover {
-    color: #ffffff;
+    text-decoration: none; /* Remove underline */
 }
 
 /* Responsive Adjustments */
@@ -255,11 +247,16 @@ main {
         flex-direction: column;
         text-align: center;
     }
+    .footer-bottom .copyright {
+        text-align: center; /* Center copyright on smaller screens */
+    }
     .footer-bottom .bottom-links {
         margin-top: 10px;
+        justify-content: center; /* Center links on smaller screens */
+        gap: 8px; /* Adjust gap for smaller screens */
     }
     .footer-bottom .bottom-links a {
-        margin: 0 8px;
+        margin: 0; /* Reset margin for smaller screens to use gap */
     }
 }
 

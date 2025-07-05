@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 // Serve the main frontend application
 Route::get('/', function () {
-    return view('home');
+    return file_get_contents(public_path('home.html'));
 });
 
 // Frontend routes - serve HTML files from public directory

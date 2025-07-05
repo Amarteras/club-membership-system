@@ -1,6 +1,5 @@
 // Simulated payment JS
-// Use the global API configuration
-// Make sure config.js is loaded before this file
+const API_BASE_URL = 'http://localhost:8000/api';
 document.addEventListener('DOMContentLoaded', function() {
     // Check for registration data
     const regData = JSON.parse(localStorage.getItem('registration_data'));
@@ -44,12 +43,9 @@ document.addEventListener('DOMContentLoaded', function() {
             formData.append(key, regData[key]);
         }
         try {
-            const response = await fetch(window.buildApiUrl('/register'), {
+            const response = await fetch(`${API_BASE_URL}/register`, {
                 method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
+                body: formData
             });
             const data = await response.json();
             if (data.success) {

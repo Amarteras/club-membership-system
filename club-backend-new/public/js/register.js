@@ -1,7 +1,7 @@
 // Register page JavaScript functionality
 
-// Use the global API configuration
-// Make sure config.js is loaded before this file
+// API base URL - update this to match your Laravel backend URL
+const API_BASE_URL = 'http://localhost:8000/api';
 
 function selectMembership(type) {
     // Remove selected class from all cards

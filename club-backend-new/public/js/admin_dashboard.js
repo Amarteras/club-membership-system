@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             e.preventDefault();
 
             try {
-                await fetch(window.buildApiUrl('/logout'), {
+                await fetch('http://localhost:8000/api/logout', {
                     method: 'POST',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
 
     try {
-        const response = await fetch(window.buildApiUrl('/admin/dashboard'), {
+        const response = await fetch('http://localhost:8000/api/admin/dashboard', {
             headers: {
                 'Authorization': `Bearer ${token}`,
                 'Accept': 'application/json'
@@ -54,9 +54,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     const userListContainer = document.getElementById('userListContainer');
     const userFormContainer = document.getElementById('userFormContainer');
     const addUserBtn = document.getElementById('addUserBtn');
-    
-    // Use the global API configuration
-    // Make sure config.js is loaded before this file
+    const API_BASE_URL = 'http://localhost:8000/api';
 
     function openUserModal() {
         userModal.style.display = 'block';
@@ -74,7 +72,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     function fetchUsers() {
         userListContainer.innerHTML = '<p>Loading users...</p>';
-        fetch(window.buildApiUrl('/admin/users'), {
+        fetch(`${API_BASE_URL}/admin/users`, {
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('auth_token')}`,
                 'Accept': 'application/json'
@@ -138,7 +136,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             if (formData.get('password')) data.password = formData.get('password');
             if (user) {
                 // Update
-                fetch(window.buildApiUrl(`/admin/users/${user.id}`), {
+                fetch(`${API_BASE_URL}/admin/users/${user.id}`, {
                     method: 'PUT',
                     headers: {
                         'Authorization': `Bearer ${localStorage.getItem('auth_token')}`,
@@ -154,7 +152,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                 });
             } else {
                 // Create
-                fetch(window.buildApiUrl('/admin/users'), {
+                fetch(`${API_BASE_URL}/admin/users`, {
                     method: 'POST',
                     headers: {
                         'Authorization': `Bearer ${localStorage.getItem('auth_token')}`,
@@ -173,7 +171,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
 
     window.editUser = function(id) {
-        fetch(window.buildApiUrl(`/admin/users/${id}`), {
+        fetch(`${API_BASE_URL}/admin/users/${id}`, {
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('auth_token')}`,
                 'Accept': 'application/json'
@@ -189,7 +187,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     window.deleteUser = function(id) {
         if (!confirm('Are you sure you want to delete this user?')) return;
-        fetch(window.buildApiUrl(`/admin/users/${id}`), {
+        fetch(`${API_BASE_URL}/admin/users/${id}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('auth_token')}`,

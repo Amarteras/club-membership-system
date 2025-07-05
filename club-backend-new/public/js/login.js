@@ -1,7 +1,7 @@
 // Login page JavaScript functionality
 
-// Use the global API configuration
-// Make sure config.js is loaded before this file
+// API base URL - update this to match your Laravel backend URL
+const API_BASE_URL = 'http://localhost:8000/api';
 
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('loginForm');
@@ -27,14 +27,20 @@ document.addEventListener('DOMContentLoaded', function() {
         submitButton.disabled = true;
         
         try {
-            // Send login request using the global API helper
-            const data = await window.apiRequest('/login', {
+            // Send login request to Laravel API
+            const response = await fetch(`${API_BASE_URL}/login`, {
                 method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
                 body: JSON.stringify({
                     email: email,
                     password: password
                 })
             });
+            
+            const data = await response.json();
             
             if (data.success) {
                 // Store token and user data

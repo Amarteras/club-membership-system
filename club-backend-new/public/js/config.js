@@ -2,20 +2,22 @@
 // For local development
 const LOCAL_API_URL = 'http://127.0.0.1:8003/api';
 
-// For production - when served from same domain as backend
-const getProductionApiUrl = () => {
-    // If served from the same domain as the backend, use relative path
-    if (window.location.hostname === 'club-membership-system.onrender.com') {
-        return window.location.origin + '/api';
-    }
-    // Fallback to full URL
-    return 'https://club-membership-system.onrender.com/api';
-};
+// For production - when served from same domain, use relative path
+// When served from different domain, use full URL
+const PRODUCTION_API_URL = 'https://club-membership-system.onrender.com/api';
 
-// Automatically detect environment
-const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-    ? LOCAL_API_URL 
-    : getProductionApiUrl();
+// Automatically detect environment and determine API URL
+let API_BASE_URL;
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    // Local development
+    API_BASE_URL = LOCAL_API_URL;
+} else if (window.location.hostname === 'club-membership-system.onrender.com') {
+    // Production - same domain, use relative path
+    API_BASE_URL = '/api';
+} else {
+    // Different domain, use full URL
+    API_BASE_URL = PRODUCTION_API_URL;
+}
 
 // Export for use in other JS files
 window.API_CONFIG = {

@@ -8,36 +8,34 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         <!-- Link to your header-style.css -->
         <link rel="stylesheet" href="css/header.css">
-    </head>
-    <body>
+        <link rel="stylesheet" href="css/header.css">
 
-        <!-- Include the content of header.html directly here for local testing -->
-        <header class="webpage-header">
-            <div class="header-top-bar">
-                <div class="header-logo">
-                    <a href="home.html"><img src="img/logo.png" alt="Leisure Sport Club logo featuring a stylized tennis racket and ball with club name in elegant serif font, set against a vibrant background evoking energy and community spirit" class="h-10 w-10 mr-3 rounded-md" onerror="this.onerror=null;this.src='https://via.placeholder.com/40x40?text=Logo';"></a>
-                    <div class="header-logo-title-container">
-            <!-- Placeholder for Logo Title -->
-            <h1 class="header-title">LEISURE SPORT CLUB</h1>
-                </div>
-                <div class="header-icons">
-                    <i class="fas fa-search"></i>
-                    <i class="fas fa-shopping-cart"></i>
-                    <i class="fas fa-user"></i>
-                </div>
+</head>
+<body>
+    <header class="webpage-header">
+        <div class="header-top-bar">
+            <div class="header-logo">
+                <!-- Placeholder image for the logo -->
+                <img src="img/logo.png" alt="Leisure Sport Club Logo">
+                LEISURE SPORT CLUB
             </div>
-            <nav class="header-nav">
-                <ul>
-                    <li><a href="#">ABOUT US <i class="fas fa-chevron-down"></i></a></li>
-                    <li><a href="#">MEMBERSHIP <i class="fas fa-chevron-down"></i></a></li>
-                    <li><a href="#">SPORTS <i class="fas fa-chevron-down"></i></a></li>
-                    <li><a href="#">SCHEDULE <i class="fas fa-chevron-down"></i></a></li>
-                    <li><a href="#">NEWS & EVENTS <i class="fas fa-chevron-down"></i></a></li>
-                    <li><a href="#">GALLERY</a></li>
-                    <li><a href="#">FAQ <i class="fas fa-chevron-down"></i></a></li>
-                </ul>
-            </nav>
-        </header>
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-shopping-cart"></i>
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li class="has-dropdown"><a href="#">ABOUT US</a></li>
+                <li class="has-dropdown"><a href="#">MEMBERSHIP</a></li>
+                <li class="has-dropdown"><a href="#">SPORTS</a></li>
+                <li class="has-dropdown"><a href="#">SCHEDULE</a></li>
+                <li class="has-dropdown"><a href="#">NEWS & EVENTS</a></li>
+                <li class="has-dropdown"><a href="#">GALLERY</a></li>
+            </ul>
+        </nav>
+    </header>
         <script>
         // Logout button functionality
         const logoutBtn = document.getElementById('logoutBtn');

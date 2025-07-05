@@ -1,7 +1,7 @@
 // Dashboard JavaScript functionality
 
-// Use the global API configuration
-// Make sure config.js is loaded before this file
+// API base URL - update this to match your Laravel backend URL
+const API_BASE_URL = 'http://localhost:8000/api';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Check if user is authenticated
@@ -41,7 +41,7 @@ function loadRecentActivities() {
     const recentActivitiesDiv = document.getElementById('recentActivities');
     const token = localStorage.getItem('auth_token');
     recentActivitiesDiv.innerHTML = '<p>Loading booking history...</p>';
-    fetch(window.buildApiUrl('/bookings'), {
+    fetch(`${API_BASE_URL}/bookings`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${token}`,
@@ -101,7 +101,7 @@ function logout() {
     
     if (token) {
         // Call logout API
-        fetch(window.buildApiUrl('/logout'), {
+        fetch(`${API_BASE_URL}/logout`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${token}`,

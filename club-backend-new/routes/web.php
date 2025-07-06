@@ -4,21 +4,21 @@ use Illuminate\Support\Facades\Route;
 
 // Serve the main frontend application
 Route::get('/', function () {
-    return response()->file(public_path('home.html'));
+    return view('home');
 });
 
-// Frontend routes - serve HTML files from public directory
+// Frontend routes - serve Blade templates instead of raw HTML
 Route::get('/home', function () {
-    return response()->file(public_path('home.html'));
+    return view('home');
 });
 
 Route::get('/login', function () {
-    return response()->file(public_path('login.html'));
-});
+    return view('login');
+})->name('login');
 
 Route::get('/register', function () {
-    return response()->file(public_path('register.html'));
-});
+    return view('register');
+})->name('register');
 
 Route::get('/payment', function () {
     return response()->file(public_path('payment.html'));

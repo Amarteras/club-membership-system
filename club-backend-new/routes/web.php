@@ -2,87 +2,54 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Helper function to serve HTML files with better error handling
-function serveHtmlFile($filename) {
-    try {
-        $filePath = public_path($filename);
-        
-        // Check if file exists and is readable
-        if (!file_exists($filePath)) {
-            return response()->json([
-                'error' => 'File not found',
-                'file' => $filename,
-                'path' => $filePath
-            ], 404);
-        }
-        
-        if (!is_readable($filePath)) {
-            return response()->json([
-                'error' => 'File not readable',
-                'file' => $filename,
-                'path' => $filePath
-            ], 403);
-        }
-        
-        return response()->file($filePath);
-        
-    } catch (Exception $e) {
-        return response()->json([
-            'error' => 'Server error',
-            'message' => $e->getMessage(),
-            'file' => $filename
-        ], 500);
-    }
-}
-
 // Serve the main frontend application
 Route::get('/', function () {
-    return serveHtmlFile('home.html');
+    return response()->file(public_path('home.html'));
 });
 
 // Frontend routes - serve HTML files from public directory
 Route::get('/home', function () {
-    return serveHtmlFile('home.html');
+    return response()->file(public_path('home.html'));
 });
 
 Route::get('/login', function () {
-    return serveHtmlFile('login.html');
+    return response()->file(public_path('login.html'));
 });
 
 Route::get('/register', function () {
-    return serveHtmlFile('register.html');
+    return response()->file(public_path('register.html'));
 });
 
 Route::get('/payment', function () {
-    return serveHtmlFile('payment.html');
+    return response()->file(public_path('payment.html'));
 });
 
 Route::get('/dashboard', function () {
-    return serveHtmlFile('dashboard.html');
+    return response()->file(public_path('dashboard.html'));
 });
 
 Route::get('/admin', function () {
-    return serveHtmlFile('admin_dashboard.html');
+    return response()->file(public_path('admin_dashboard.html'));
 });
 
 Route::get('/admin_dashboard', function () {
-    return serveHtmlFile('admin_dashboard.html');
+    return response()->file(public_path('admin_dashboard.html'));
 });
 
 Route::get('/manage_activities', function () {
-    return serveHtmlFile('manage_activities.html');
+    return response()->file(public_path('manage_activities.html'));
 });
 
 Route::get('/manage_user', function () {
-    return serveHtmlFile('manage_user.html');
+    return response()->file(public_path('manage_user.html'));
 });
 
 Route::get('/test-frontend', function () {
-    return serveHtmlFile('test.html');
+    return response()->file(public_path('test.html'));
 });
 
 Route::get('/debug', function () {
-    return serveHtmlFile('debug.html');
+    return response()->file(public_path('debug.html'));
 });
 
 // Diagnostic routes

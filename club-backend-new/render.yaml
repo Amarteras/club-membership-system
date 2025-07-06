@@ -9,13 +9,6 @@ services:
       touch database/database.sqlite
       chmod 644 database/database.sqlite
       chmod -R 755 storage bootstrap/cache
-      chmod -R 755 public
-      find public -type f -name "*.html" -exec chmod 644 {} \;
-      find public -type f -name "*.css" -exec chmod 644 {} \;
-      find public -type f -name "*.js" -exec chmod 644 {} \;
-      find public -type f -name "*.jpg" -exec chmod 644 {} \;
-      find public -type f -name "*.png" -exec chmod 644 {} \;
-      find public -type f -name "*.gif" -exec chmod 644 {} \;
       php artisan config:cache
       php artisan route:cache
       php artisan view:cache
@@ -27,7 +20,7 @@ services:
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
-        value: true
+        value: false
       - key: APP_KEY
         generateValue: true
       - key: APP_URL

@@ -1,5 +1,5 @@
 // Simulated payment JS
-const API_BASE_URL = 'https://club-membership-system.onrender.com/api';
+const API_BASE_URL = 'https://leisuresportclub.onrender.com/api';
 document.addEventListener('DOMContentLoaded', function() {
     // Check for registration data
     const regData = JSON.parse(localStorage.getItem('registration_data'));

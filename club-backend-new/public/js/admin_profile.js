@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     try {
         // Fetch admin data
-        const response = await fetch('https://club-membership-system.onrender.com/api/admin/dashboard', {
+        const response = await fetch('https://leisuresportclub.onrender.com/api/admin/dashboard', {
             headers: {
                 'Authorization': `Bearer ${token}`,
                 'Accept': 'application/json'
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
 
         try {
-            const response = await fetch('https://club-membership-system.onrender.com/api/admin/profile', {
+            const response = await fetch('https://leisuresportclub.onrender.com/api/admin/profile', {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`

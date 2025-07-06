@@ -3,7 +3,7 @@
 const LOCAL_API_URL = 'http://127.0.0.1:8003/api';
 
 // For production (Render) - update this after backend deployment
-const PRODUCTION_API_URL = 'https://club-membership-system.onrender.com/api';
+const PRODUCTION_API_URL = 'https://leisuresportclub.onrender.com/api';
 
 // Automatically detect environment
 const API_BASE_URL = window.location.hostname === 'localhost' ? LOCAL_API_URL : PRODUCTION_API_URL;

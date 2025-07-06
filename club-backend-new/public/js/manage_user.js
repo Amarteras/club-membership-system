@@ -1,4 +1,4 @@
-const API_BASE_URL = 'https://club-membership-system.onrender.com/api';
+const API_BASE_URL = 'https://leisuresportclub.onrender.com/api';
 
 document.addEventListener('DOMContentLoaded', () => {
     const token = localStorage.getItem('auth_token');

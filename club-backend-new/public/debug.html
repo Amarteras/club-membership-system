@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Debug Page - HTML Files Working!</h1>
+    <p class="success">If you can see this page, HTML files are being served correctly.</p>
+    
+    <h2>Test Links:</h2>
+    <ul>
+        <li><a href="/login">Login Page</a></li>
+        <li><a href="/register">Register Page</a></li>
+        <li><a href="/home">Home Page</a></li>
+        <li><a href="/debug/files">File Debug Info</a></li>
+        <li><a href="/health">Health Check</a></li>
+    </ul>
+    
+    <h2>CSS Test:</h2>
+    <link rel="stylesheet" href="css/style.css">
+    <p>CSS should be loaded from css/style.css</p>
+    
+    <h2>JavaScript Test:</h2>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('JavaScript is working!');
+            const jsTest = document.getElementById('js-test');
+            if (jsTest) {
+                jsTest.innerHTML = 'JavaScript loaded successfully!';
+                jsTest.className = 'success';
+            }
+        });
+    </script>
+    <p id="js-test" class="error">JavaScript not loaded</p>
+</body>
+</html>

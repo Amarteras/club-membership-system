@@ -3,19 +3,44 @@ services:
     name: club-membership-system
     env: php
     plan: free
-    phpVersion: "8.3"
+    phpVersion: "8.2"
     buildCommand: |
-      composer install --optimize-autoloader --no-dev
+      echo "=== Starting Build ==="
+      composer install --optimize-autoloader --no-dev --verbose
+      echo "=== Composer Complete ==="
+      
+      # Create necessary directories
+      mkdir -p storage/logs
+      mkdir -p storage/framework/cache
+      mkdir -p storage/framework/sessions
+      mkdir -p storage/framework/views
+      mkdir -p bootstrap/cache
+      
+      # Set permissions
+      chmod -R 775 storage
+      chmod -R 775 bootstrap/cache
+      
+      # Create database
       touch database/database.sqlite
       chmod 644 database/database.sqlite
-      chmod -R 755 storage bootstrap/cache
-      php artisan config:cache
-      php artisan route:cache
+      
+      echo "=== Running Laravel Commands ==="
+      php artisan config:clear
+      php artisan cache:clear
+      php artisan route:clear
       php artisan view:clear
+      
+      # Only cache in production if everything works
+      php artisan config:cache
+      echo "=== Build Complete ==="
     startCommand: |
-      php artisan migrate --force
-      php artisan db:seed --force
-      php artisan serve --host=0.0.0.0 --port=$PORT
+      echo "=== Starting Application ==="
+      php artisan migrate --force --verbose
+      echo "=== Migration Complete ==="
+      php artisan db:seed --force --verbose || true
+      echo "=== Seeding Complete ==="
+      echo "=== Starting Server on 0.0.0.0:$PORT ==="
+      php artisan serve --host=0.0.0.0 --port=$PORT --verbose
     envVars:
       - key: APP_ENV
         value: production
@@ -33,3 +58,7 @@ services:
         value: stderr
       - key: SESSION_DRIVER
         value: file
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync

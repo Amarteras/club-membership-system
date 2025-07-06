@@ -2,69 +2,22 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Serve the main frontend application
+// Simplest possible test route
 Route::get('/', function () {
-    return response('<h1>Laravel is working!</h1><p>If you see this, the basic routing works.</p><a href="/test-view">Test View</a>', 200)
-        ->header('Content-Type', 'text/html');
+    return 'Laravel is working at: ' . now();
 });
 
-Route::get('/test-view', function () {
-    try {
-        return view('home-simple');
-    } catch (\Exception $e) {
-        return response()->json([
-            'error' => 'View compilation error',
-            'message' => $e->getMessage(),
-            'file' => $e->getFile(),
-            'line' => $e->getLine()
-        ], 500);
-    }
+// Basic info route
+Route::get('/info', function () {
+    return [
+        'status' => 'Laravel loaded successfully',
+        'time' => now(),
+        'env' => app()->environment(),
+        'debug' => config('app.debug'),
+        'php' => phpversion(),
+        'laravel' => app()->version()
+    ];
 });
-
-Route::get('/test-home', function () {
-    try {
-        return view('home');
-    } catch (\Exception $e) {
-        return response()->json([
-            'error' => 'Home view error',
-            'message' => $e->getMessage(),
-            'file' => $e->getFile(),
-            'line' => $e->getLine()
-        ], 500);
-    }
-});
-
-// Frontend routes - temporarily use simple responses
-Route::get('/home', function () {
-    return response('<h1>Home Page</h1><a href="/login">Login</a> | <a href="/register">Register</a>', 200)
-        ->header('Content-Type', 'text/html');
-});
-
-Route::get('/login', function () {
-    try {
-        return view('login');
-    } catch (\Exception $e) {
-        return response()->json([
-            'error' => 'Login view error',
-            'message' => $e->getMessage(),
-            'file' => $e->getFile(),
-            'line' => $e->getLine()
-        ], 500);
-    }
-})->name('login');
-
-Route::get('/register', function () {
-    try {
-        return view('register');
-    } catch (\Exception $e) {
-        return response()->json([
-            'error' => 'Register view error', 
-            'message' => $e->getMessage(),
-            'file' => $e->getFile(),
-            'line' => $e->getLine()
-        ], 500);
-    }
-})->name('register');
 
 Route::get('/payment', function () {
     return response()->file(public_path('payment.html'));

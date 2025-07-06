@@ -1,7 +1,7 @@
 // Register page JavaScript functionality
 
 // API base URL - update this to match your Laravel backend URL
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = 'https://club-membership-system.onrender.com/api';
 
 function selectMembership(type) {
     // Remove selected class from all cards

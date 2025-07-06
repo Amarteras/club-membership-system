@@ -1,7 +1,7 @@
 // Dashboard JavaScript functionality
 
 // API base URL - update this to match your Laravel backend URL
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = 'https://club-membership-system.onrender.com/api';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Check if user is authenticated

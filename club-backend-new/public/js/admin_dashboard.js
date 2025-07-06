@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             e.preventDefault();
 
             try {
-                await fetch('http://localhost:8000/api/logout', {
+                await fetch('https://club-membership-system.onrender.com/api/logout', {
                     method: 'POST',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     try {
-        const response = await fetch('http://localhost:8000/api/admin/dashboard', {
+        const response = await fetch('https://club-membership-system.onrender.com/api/admin/dashboard', {
             headers: {
                 'Authorization': `Bearer ${token}`,
                 'Accept': 'application/json'

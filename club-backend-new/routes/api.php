@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\Api\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,6 +52,7 @@ Route::get('/health', function () {
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/memberships', [UserController::class, 'memberships']);
+Route::get('/products', [ProductController::class, 'index']);
 
 // Protected routes
 Route::middleware('auth:sanctum')->group(function () {
@@ -59,6 +61,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/profile', [UserController::class, 'profile']);
     Route::put('/profile', [UserController::class, 'updateProfile']);
     Route::get('/admin/dashboard', [UserController::class, 'adminDashboard']);
+    Route::get('/admin/manage-users', [UserController::class, 'manageUsers']);
     // Booking routes
     Route::post('/bookings', [BookingController::class, 'store']);
     Route::get('/bookings', [BookingController::class, 'index']);
@@ -69,6 +72,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/admin/users', [UserController::class, 'store']);
     Route::put('/admin/users/{id}', [UserController::class, 'update']);
     Route::delete('/admin/users/{id}', [UserController::class, 'destroy']);
+    // Product routes
+    Route::post('/products/{product}/redeem', [ProductController::class, 'redeem']);
+    Route::get('/user/redemptions', [ProductController::class, 'userRedemptions']);
+    
+    // Admin product management
+    Route::middleware('admin')->group(function () {
+        Route::post('/admin/products', [ProductController::class, 'store']);
+        Route::put('/admin/products/{product}', [ProductController::class, 'update']);
+        Route::delete('/admin/products/{product}', [ProductController::class, 'destroy']);
+    });
 });
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {

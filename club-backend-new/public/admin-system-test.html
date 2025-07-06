@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin System Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 15px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 4px; font-size: 12px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Admin System Test Results</h1>
+    
+    <div class="section success">
+        <h2>✅ Admin Dashboard Improvements</h2>
+        <ul>
+            <li>✅ Excluded unassigned users from pie chart</li>
+            <li>✅ Only shows assigned members in statistics</li>
+            <li>✅ Pie chart now shows only Silver, Gold, and Platinum tiers</li>
+            <li>✅ Recent members list shows only assigned users</li>
+        </ul>
+    </div>
+    
+    <div class="section success">
+        <h2>✅ Manage Users Feature</h2>
+        <ul>
+            <li>✅ Separate page for managing ALL users (including unassigned)</li>
+            <li>✅ Shows comprehensive user statistics</li>
+            <li>✅ Filter by membership tier (including unassigned)</li>
+            <li>✅ Search by name or email</li>
+            <li>✅ View, edit, and delete actions</li>
+        </ul>
+    </div>
+    
+    <div class="section info">
+        <h2>📊 Current Data Summary</h2>
+        <p><strong>Total Users:</strong> 6</p>
+        <p><strong>Assigned Users:</strong> 4 (saiedi, balqis, nabilah, athirah)</p>
+        <p><strong>Unassigned Users:</strong> 2 (Admin, Test User)</p>
+        <p><strong>Tier Distribution:</strong></p>
+        <ul>
+            <li>Silver: 1 user (athirah)</li>
+            <li>Gold: 2 users (saiedi, balqis)</li>
+            <li>Platinum: 1 user (nabilah)</li>
+        </ul>
+    </div>
+    
+    <div class="section info">
+        <h2>🔗 Quick Links</h2>
+        <button onclick="window.open('http://localhost:8000/admin_dashboard.html', '_blank')">
+            Open Admin Dashboard
+        </button>
+        <button onclick="window.open('http://localhost:8000/manage_user.html', '_blank')">
+            Open Manage Users
+        </button>
+        <button onclick="window.open('http://localhost:8000/test-login.html', '_blank')">
+            Test Login Page
+        </button>
+    </div>
+    
+    <div class="section">
+        <h2>🧪 API Test Results</h2>
+        <p>Dashboard API (assigned users only):</p>
+        <pre id="dashboard-result">Click 'Test Dashboard API' to see results</pre>
+        <button onclick="testDashboardAPI()">Test Dashboard API</button>
+        
+        <p>Manage Users API (all users):</p>
+        <pre id="manage-users-result">Click 'Test Manage Users API' to see results</pre>
+        <button onclick="testManageUsersAPI()">Test Manage Users API</button>
+    </div>
+    
+    <script>
+        const API_BASE_URL = 'http://localhost:8000/api';
+        const token = localStorage.getItem('auth_token');
+        
+        if (!token) {
+            alert('Please login first using the test login page');
+        }
+        
+        async function testDashboardAPI() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/dashboard`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+                const data = await response.json();
+                document.getElementById('dashboard-result').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('dashboard-result').textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        async function testManageUsersAPI() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/manage-users`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+                const data = await response.json();
+                document.getElementById('manage-users-result').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('manage-users-result').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

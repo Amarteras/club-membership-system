@@ -29,6 +29,8 @@ document.addEventListener('DOMContentLoaded', function() {
         submitButton.disabled = true;
         
         try {
+            console.log('Attempting login with:', email);
+            
             // Send login request to Laravel API
             const response = await fetch(`${API_BASE_URL}/login`, {
                 method: 'POST',
@@ -42,30 +44,45 @@ document.addEventListener('DOMContentLoaded', function() {
                 })
             });
             
+            console.log('Login response status:', response.status);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+            
             const data = await response.json();
+            console.log('Login response data:', data);
             
             if (data.success) {
+                console.log('Login successful:', data);
+                
                 // Store token and user data
                 localStorage.setItem('auth_token', data.data.token);
                 localStorage.setItem('user_name', data.data.user.name);
+                localStorage.setItem('user_email', data.data.user.email);
                 localStorage.setItem('membership_type', data.data.user.membership_type);
                 if (typeof data.data.user.is_admin !== 'undefined') {
                     localStorage.setItem('is_admin', data.data.user.is_admin);
                 }
+                
+                console.log('Token stored:', localStorage.getItem('auth_token') ? 'yes' : 'no');
+                console.log('Admin status:', data.data.user.is_admin);
+                
                 // Redirect based on admin status
                 if (data.data.user.is_admin) {
-                    alert('Login successful!');
+                    alert('Login successful! Redirecting to admin dashboard...');
                     window.location.href = 'admin_dashboard.html';
                 } else {
-                    alert('Login successful!');
+                    alert('Login successful! Redirecting to user dashboard...');
                     window.location.href = 'dashboard.html';
                 }
             } else {
-                alert('Login failed: ' + data.message);
+                console.error('Login failed:', data);
+                alert('Login failed: ' + (data.message || 'Unknown error'));
             }
         } catch (error) {
             console.error('Login error:', error);
-            alert('Login failed. Please try again.');
+            alert('Login failed. Please check your connection and try again. Error: ' + error.message);
         } finally {
             // Reset button state
             submitButton.textContent = originalText;

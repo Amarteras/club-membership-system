@@ -4,22 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leisure Sport Club - Book Activity</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts (Inter, as used in previous designs, for general text) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&display=swap" rel="stylesheet">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Link to your main.css for general custom styles (like animations or global resets) -->
-    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="css/booking.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- This div will also handle the fixed positioning for the header content -->
-    <div id="header-placeholder" class="fixed top-0 left-0 w-full z-50"></div>
-
     <script>
         // Redirect to login if not authenticated
         if (!localStorage.getItem('auth_token')) {
@@ -27,18 +21,18 @@
         }
     </script>
 
-    <main class="max-w-6xl mx-auto w-full py-16 px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl md:text-5xl font-bold text-white text-center mb-16 uppercase tracking-wide">
+    <main class="booking-main">
+        <h1 class="booking-title">
             BOOK ACTIVITY
         </h1>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-8">
+        <div class="booking-grid">
             <!-- Activity Card 1: Pickle Ball -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col items-center text-center">
+            <div class="activity-card">
                 <img src="img/pickleball.jpg" alt="Pickle Ball Activity" class="activity-card-image">
-                <div class="p-6">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-2">PICKLE BALL</h2>
-                    <p class="text-gray-600 mb-4 text-base leading-relaxed">
+                <div class="activity-card-content">
+                    <h2 class="activity-card-title">PICKLE BALL</h2>
+                    <p class="activity-card-description">
                         Enjoy a fun and engaging game on our dedicated courts.
                     </p>
                     <a href="booking-details.html?activity=Pickle%20Ball" class="book-now-link">
@@ -48,11 +42,11 @@
             </div>
 
             <!-- Activity Card 2: Archery -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col items-center text-center">
+            <div class="activity-card">
                 <img src="img/archery.jpg" alt="Archery Activity" class="activity-card-image">
-                <div class="p-6">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-2">ARCHERY</h2>
-                    <p class="text-gray-600 mb-4 text-base leading-relaxed">
+                <div class="activity-card-content">
+                    <h2 class="activity-card-title">ARCHERY</h2>
+                    <p class="activity-card-description">
                         Practice your aim at our state-of-the-art archery range.
                     </p>
                     <a href="booking-details.html?activity=Archery" class="book-now-link">
@@ -62,11 +56,11 @@
             </div>
 
             <!-- Activity Card 3: Swimming -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col items-center text-center">
+            <div class="activity-card">
                 <img src="img/swimming.jpg" alt="Swimming Activity" class="activity-card-image">
-                <div class="p-6">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-2">SWIMMING</h2>
-                    <p class="text-gray-600 mb-4 text-base leading-relaxed">
+                <div class="activity-card-content">
+                    <h2 class="activity-card-title">SWIMMING</h2>
+                    <p class="activity-card-description">
                         Dive into our Olympic-sized pool for a refreshing session.
                     </p>
                     <a href="booking-details.html?activity=Swimming" class="book-now-link">
@@ -76,11 +70,11 @@
             </div>
 
             <!-- Activity Card 4: Equine -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col items-center text-center">
+            <div class="activity-card">
                 <img src="img/equine.jpg" alt="Equine Activity" class="activity-card-image">
-                <div class="p-6">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-2">EQUINE</h2>
-                    <p class="text-gray-600 mb-4 text-base leading-relaxed">
+                <div class="activity-card-content">
+                    <h2 class="activity-card-title">EQUINE</h2>
+                    <p class="activity-card-description">
                         Experience horse riding with our trained instructors.
                     </p>
                     <a href="booking-details.html?activity=Equine" class="book-now-link">
@@ -90,46 +84,5 @@
             </div>
         </div>
     </main>
-
-    <!-- Placeholder for the Footer content -->
-    <div id="footer-placeholder"></div>
-
-    <!-- JavaScript to load header and footer into their respective placeholders -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            function loadHTML(url, elementId) {
-                fetch(url)
-                    .then(response => {
-                        if (!response.ok) {
-                            console.error('Network response was not ok for ' + url + ': ' + response.statusText);
-                            document.getElementById(elementId).innerHTML = '<p style="color:red; text-align:center;">Failed to load ' + url + '. Please ensure the file exists in the same directory.</p>';
-                            throw new Error('Failed to load ' + url);
-                        }
-                        return response.text();
-                    })
-                    .then(html => {
-                        document.getElementById(elementId).innerHTML = html;
-                        // After header is loaded, calculate its height and apply padding to body
-                        if (elementId === 'header-placeholder') {
-                            // Target the actual loaded nav element within the placeholder
-                            const headerNav = document.querySelector('#header-placeholder nav');
-                            if (headerNav) {
-                                const headerHeight = headerNav.offsetHeight;
-                                document.body.style.paddingTop = `${headerHeight}px`;
-                            }
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error loading ' + url + ':', error);
-                        const placeholder = document.getElementById(elementId);
-                        if (placeholder && !placeholder.innerHTML.includes('Failed to load')) {
-                             placeholder.innerHTML = '<p style="color:red; text-align:center;">Error loading ' + url + '.</p>';
-                        }
-                    });
-            }
-            loadHTML('header.html', 'header-placeholder');
-            loadHTML('footer.html', 'footer-placeholder');
-        });
-    </script>
 </body>
 </html>

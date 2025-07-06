@@ -3,40 +3,15 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
     }
-    body {
+    
+    /* Target main content instead of body to avoid header conflicts */
+    .products-content {
       background-color: #fff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
     }
-    header {
-      background-color: #000;
-      color: #fff;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      font-weight: bold;
-      font-size: 20px;
-    }
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 20px;
-    }
-    nav a {
-      color: #fff;
-      text-decoration: none;
-    }
-    .search-cart {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .search-cart input {
-      padding: 5px;
-    }
+    
     .section-title {
       text-align: center;
       background-color: #6e1e1e;
@@ -74,11 +49,20 @@
       font-weight: bold;
     }
     .product button {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
       background-color: #6e1e1e;
       color: #fff;
+      font-weight: bold;
       border: none;
       padding: 10px;
       cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
+    }
+    .product button:hover {
+    background-color: #a83232;
     }
     .reviews {
       background-color: #6e1e1e;

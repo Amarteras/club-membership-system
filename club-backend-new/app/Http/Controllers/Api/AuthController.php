@@ -70,6 +70,19 @@ class AuthController extends Controller
                 'start_date' => now()
             ]);
 
+            // Award initial points based on membership tier
+            $initialPoints = match($membership->type) {
+                'silver' => 100,
+                'gold' => 500,
+                'platinum' => 1000,
+                default => 0
+            };
+
+            $user->update([
+                'points' => $initialPoints,
+                'monthly_bookings_reset_date' => now()->startOfMonth()
+            ]);
+
             // Generate token
             $token = $user->createToken('auth_token')->plainTextToken;
 

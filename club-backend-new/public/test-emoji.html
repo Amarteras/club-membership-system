@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Test</title>
+</head>
+<body>
+    <h1>Product Emoji Test</h1>
+    <div id="test-results"></div>
+    
+    <script>
+        // Test data
+        const userPoints = 1000;
+        const products = [
+            { id: 1, name: 'Pink Jumper', points_cost: 500 },
+            { id: 2, name: 'Green Jumper', points_cost: 500 },
+            { id: 3, name: 'Orange Jumper', points_cost: 1600 },
+            { id: 4, name: 'White Jumper', points_cost: 2000 },
+            { id: 5, name: 'Black Jumper', points_cost: 2000 }
+        ];
+        
+        const container = document.getElementById('test-results');
+        
+        products.forEach(product => {
+            const canAfford = userPoints >= product.points_cost;
+            const lockIcon = canAfford ? '🔓' : '🔒';
+            
+            const div = document.createElement('div');
+            div.style.padding = '10px';
+            div.style.border = '1px solid #ccc';
+            div.style.margin = '5px 0';
+            div.innerHTML = `
+                <strong>${product.name}</strong><br>
+                Points: ${product.points_cost}<br>
+                User Points: ${userPoints}<br>
+                Can Afford: ${canAfford}<br>
+                Icon: ${lockIcon}
+            `;
+            
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>

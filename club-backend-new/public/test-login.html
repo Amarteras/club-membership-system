@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login for Products</title>
+</head>
+<body>
+    <h1>Login Test</h1>
+    <button onclick="loginAsAdmin()">Login as Admin (1000 points)</button>
+    <button onclick="loginAsTestUser()">Login as Test User (500 points)</button>
+    <button onclick="logout()">Logout</button>
+    <button onclick="viewProducts()">Go to Products Page</button>
+    
+    <div id="status"></div>
+    
+    <script>
+        const API_BASE_URL = 'http://localhost:8000/api';
+        
+        async function loginAsAdmin() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@club.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('auth_token', data.data.token);
+                    localStorage.setItem('user_name', data.data.user.name);
+                    document.getElementById('status').innerHTML = `Logged in as ${data.data.user.name}`;
+                } else {
+                    document.getElementById('status').innerHTML = `Login failed: ${data.message}`;
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                document.getElementById('status').innerHTML = `Login error: ${error.message}`;
+            }
+        }
+        
+        async function loginAsTestUser() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'test@example.com',
+                        password: 'password'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('auth_token', data.data.token);
+                    localStorage.setItem('user_name', data.data.user.name);
+                    document.getElementById('status').innerHTML = `Logged in as ${data.data.user.name}`;
+                } else {
+                    document.getElementById('status').innerHTML = `Login failed: ${data.message}`;
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                document.getElementById('status').innerHTML = `Login error: ${error.message}`;
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user_name');
+            document.getElementById('status').innerHTML = 'Logged out';
+        }
+        
+        function viewProducts() {
+            window.location.href = 'products.html';
+        }
+        
+        // Check current status
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('auth_token');
+            const name = localStorage.getItem('user_name');
+            if (token && name) {
+                document.getElementById('status').innerHTML = `Currently logged in as ${name}`;
+            } else {
+                document.getElementById('status').innerHTML = 'Not logged in';
+            }
+        });
+    </script>
+</body>
+</html>

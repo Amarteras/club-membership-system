@@ -294,6 +294,26 @@ body {
     padding-bottom: 0.25rem;
 }
 
+/* Points Section Styles */
+.points-section {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    border-left: 4px solid #6e1e1e;
+}
+
+.points-section p {
+    margin: 5px 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.points-section span {
+    color: #6e1e1e;
+    font-weight: bold;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
     .dashboard-container {

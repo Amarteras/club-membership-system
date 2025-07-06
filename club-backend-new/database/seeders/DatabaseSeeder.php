@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             MembershipSeeder::class,
+            ProductSeeder::class,
         ]);
 
         // Create admin user
@@ -25,6 +26,8 @@ class DatabaseSeeder extends Seeder
                 'email' => 'admin@club.com',
                 'password' => Hash::make('admin123'),
                 'is_admin' => true,
+                'points' => 1000,
+                'monthly_bookings_reset_date' => now()->startOfMonth()
             ]);
         }
 
@@ -35,6 +38,8 @@ class DatabaseSeeder extends Seeder
                 'email' => 'test@example.com',
                 'password' => Hash::make('password'),
                 'is_admin' => false,
+                'points' => 500,
+                'monthly_bookings_reset_date' => now()->startOfMonth()
             ]);
         }
     }

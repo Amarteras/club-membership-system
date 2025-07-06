@@ -30,24 +30,26 @@ html, body {
     box-sizing: border-box;
 }
 
-.header-logo {
-    font-family: 'Playfair Display', serif; /* Assuming Playfair Display is desired */
+.header-logo  {
+    font-family: 'Playfair Display', serif;
     font-size: 36px;
     font-weight: 700;
     letter-spacing: 2px;
     display: flex;
     align-items: center;
     color: #fff;
-    flex: 1 1 auto;
-    justify-content: center; /* Center the logo within its flexible space */
+    flex: 1 1 0%; /* Allow logo to grow and shrink */
+    justify-content: center; /* Center the logo content */
+    gap: 12px;
 }
 
 .header-logo img {
     height: 85px;
     width: 85px;
-    margin-right: 12px;
+    margin-right: 0;
     border-radius: 8px;
     object-fit: contain;
+    vertical-align: middle;
 }
 
 .header-logo-title-container { /* This class is present in the CSS but not used in HTML. Keeping it for completeness. */
@@ -58,14 +60,24 @@ html, body {
     font-size: 18px;
     color: #fff;
 }
+.header-dropdown {
+  position: relative;
+  z-index: 999;
+}
 
+#dropdownMenu a:hover {
+  background-color: #444;
+}
 .header-icons {
     font-size: 26px;
     display: flex;
     gap: 30px;
     color: #fff;
     flex-shrink: 0;
-    margin-left: 24px;
+    margin-left: 0; /* Remove or reduce margin to keep icons visible */
+    align-items: center;
+    /* Place icons to the right of the logo in the flex container */
+    /* If .header-logo and .header-icons are siblings in .header-top-bar (flex row), this will work */
 }
 
 .header-icons i {
@@ -84,6 +96,7 @@ html, body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
 }
 
 .header-nav ul {

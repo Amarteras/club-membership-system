@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leisure Sport Club - Staff Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/staff.css">
+
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <section class="hero-section">
+      <img src="img/staff.jpg" alt="Leisure Club Staff Directory" class="hero-image" onerror="this.onerror=null;this.src='https://placehold.co/1920x800/8B0000/FFFFFF?text=Tennis+Court+Placeholder';">
+      <div class="hero-content">
+        <h1 class="hero-title">BE EVERYTHING YOU ALREADY ARE & EVERYTHING YOU CAN BE!</h1>
+        <p class="hero-subtitle">we are more than just a brand!</p>
+      </div>
+      <div class="hero-scroll">
+        <i class="fas fa-chevron-circle-down"></i>
+      </div>
+    </section>
+  <h1 class="page-title">Meet Our Team</h1>
+
+  <div class="accordion">
+    <div class="accordion-header" onclick="toggleAccordion(this)">Marketing Executive</div>
+    <div class="accordion-content">
+      <p> NUR NABILAH KHAIRI </p>
+      <p>- Coordinate marketing campaigns and promotions.</p>
+      <p>- Manage social media platforms and customer engagement.</p>
+      <p>- Work with sales and product teams for brand alignment.</p>
+      <img src="img/belle.jpg" alt="Marketing Executive">
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header" onclick="toggleAccordion(this)">Product Designer</div>
+    <div class="accordion-content">
+      <p> NURUL ATHIRAH AMRAN </p>
+      <p>- Design and prototype new innovative products.</p>
+      <p>- Conduct research and collect user feedback.</p>
+      <p>- Collaborate with development and marketing teams.</p>
+      <img src="img/thirah.jpg" alt="Product Designer">
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header" onclick="toggleAccordion(this)">Business Development Executive</div>
+    <div class="accordion-content">
+      <p> SITI BALQIS SAEIDI </p>
+      <p>- Identify new business opportunities and partnerships.</p>
+      <p>- Maintain and expand client relationships.</p>
+      <p>- Prepare compelling presentations and proposals.</p>
+      <img src="img/balqis.jpg" alt="Business Executive">
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header" onclick="toggleAccordion(this)">Technical Executive</div>
+    <div class="accordion-content">
+      <p> AMMAR IRFAN IBRAHIM </p>
+      <p>- Support end-users with technical issues and queries.</p>
+      <p>- Monitor system performance and troubleshoot errors.</p>
+      <p>- Maintain network, servers, and IT infrastructure.</p>
+      <img src="img/ammar.jpg" alt="Technical Executive">
+    </div>
+  </div>
+  <div id="footer-placeholder"></div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+        function loadHTML(url, elementId) {
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        document.getElementById(elementId).innerHTML = '<p style="color:red; text-align:center;">Failed to load ' + url + '.</p>';
+                        throw new Error('Failed to load ' + url);
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    const container = document.getElementById(elementId);
+                    if (container) {
+                        container.innerHTML = html;
+                    }
+                })
+                .catch(() => {});
+        }
+        loadHTML('header.html', 'header-placeholder');
+        loadHTML('footer.html', 'footer-placeholder');
+    });
+    function toggleAccordion(header) {
+      const content = header.nextElementSibling;
+      const isOpen = content.style.display === 'block';
+
+      // Close all accordions
+      document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+      document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('active'));
+
+      // Toggle the clicked one
+      if (!isOpen) {
+        content.style.display = 'block';
+        header.classList.add('active');
+      }
+    }  
+  </script>
+</body>
+</html>

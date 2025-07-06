@@ -1,88 +1,68 @@
 <!DOCTYPE html>
-<html lang en="en">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width. initial-scale=1.0">
-        <title>Leisure Sport Club - Merchandise </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Products - Leisure Sport Club</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         <link rel="stylesheet" href="css/header.css">
-    </head>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/footer.css">
+        <link rel="stylesheet" href="css/home.css">
         <link rel="stylesheet" href="css/products.css"/>
     </head>
     <body>
-        <header>
-            <div class="logo">LEISURE SPORT CLUB - Products </div>
-            <nav>
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Unisex</a></li>
-                    <li><a href="#">Swimwear</a></li>
-                    <li><a href="#">Merch</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </nav>
-                <input type="text" placeholder="Search...">
+        <div id="header-placeholder"></div>
+        <div class="products-content">
+            <div class="user-info" style="text-align: center; padding: 10px; background-color: #f0f0f0; margin-bottom: 20px;">
+                <p>Your Points: <span class="user-points">0</span></p>
             </div>
-        </header>
-        <div class="section-title"><h1>MERCHANDISE</h1></div>
-        <div class="products">
-            <div class="product">
-               <img src="img/pink.jpg" alt="Unisex Jumper in Light Pink"/>
-            <p>LEISURE SPORT CLUBHOUSE UNISEX JUMPER IN LIGHT PINK</p>
-            <p class="price">RM199.00</p>
-            <button> ADD TO CART </button>
+            <div class="section-title"><h1>MERCHANDISE</h1></div>
+            <div class="products" id="products-container">
+                <!-- Products will be loaded here by JavaScript -->
             </div>
-            <div class="product">
-                <img src="img/green.jpg" alt="Unisex Jumper in Green"/>
-            <p>LEISURE SPORT CLUBHOUSE UNISEX JUMPER IN GREEN</p>
-            <p class="price">RM199.00</p>
-            <button> ADD TO CART </button>
-            </div>
-            <div class="product">
-                 <img src="img/orange.jpg" alt="Unisex Jumper in Burnt Orange"/>
-            <p>LEISURE SPORT CLUBHOUSE UNISEX JUMPER IN BURNT ORANGE</p>
-            <p class="price">RM199.00</p>
-            <button> ADD TO CART </button>
-            </div>
-            <div class="product">
-                 <img src="img/white.jpg" alt="Unisex Jumper in White"/>
-            <p>LEISURE SPORT CLUBHOUSE UNISEX JUMPER IN WHITE</p>
-            <p class="price">RM199.00</p>
-            <button> ADD TO CART </button>
-            </div>
-            <div class="product">
-                 <img src="img/black.jpg" alt="Unisex Jumper in Black"/>
-            <p>LEISURE SPORT CLUBHOUSE UNISEX JUMPER IN BLACK</p>
-            <p class="price">RM199.00</p>
-            <button> ADD TO CART </button>
-            </div>
-        </div>
-        <div class="reviews">
-            <h3>CUSTOMER REVIEWS</h3>
-            <div class="testimonial">
-                <blockquote>"Prettiest outfit I've ever had!"<br><strong>- Bella </strong></blockquote>
-                  <blockquote>"Amazing product quality!"<br><strong>- Qistina </strong></blockquote>
-                    <blockquote>"Would definitely buy again"<br><strong>- Alisa </strong></blockquote>
-            </div>
-        </div>
-        <div class="newsletter">
-            <h3>JOIN NEWSLETTER</h3>
-            <input type="email" placeholder="Your email address">
-            <button>SUBSCRIBE</button>
-        </div>
-        <footer class="footer">
-            <div>
-                <h4>LEISURE SPORT</h4>
-                <p> 1234 Mont Kiara, KL </p>
-            </div>
-            <div>
-                <h4>NAVIGATE</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-                </ul>
-            </div>
-        </footer>
+        </div> <!-- Close products-content wrapper -->
+
+<!-- Placeholder for the Footer content -->
+<div id="footer-placeholder"></div>
+
+        <script>
+            // Function to load HTML content into a placeholder
+            function loadHTML(url, elementId) {
+                fetch(url)
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error('Network response was not ok for ' + url + ': ' + response.statusText);
+                            document.getElementById(elementId).innerHTML = '<p style="color:red; text-align:center;">Failed to load ' + url + '. Please ensure the file exists in the same directory.</p>';
+                            throw new Error('Failed to load ' + url);
+                        }
+                        return response.text();
+                    })
+                    .then(html => {
+                        // Remove any existing header/footer before inserting new one
+                        const container = document.getElementById(elementId);
+                        if (container) {
+                            container.innerHTML = '';
+                            container.innerHTML = html;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading ' + url + ':', error);
+                        const placeholder = document.getElementById(elementId);
+                        if (placeholder && !placeholder.innerHTML.includes('Failed to load')) {
+                            placeholder.innerHTML = '<p style="color:red; text-align:center;">Error loading ' + url + '.</p>';
+                        }
+                    });
+            }
+
+            // Load header when page loads
+            document.addEventListener('DOMContentLoaded', function() {
+                loadHTML('header.html', 'header-placeholder');
+                loadHTML('footer.html', 'footer-placeholder');
+            });
+        </script>
+        <script src="js/products.js"></script>
     </body>
 </html>

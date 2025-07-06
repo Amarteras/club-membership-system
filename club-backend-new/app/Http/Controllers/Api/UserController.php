@@ -17,6 +17,9 @@ class UserController extends Controller
         $membership = $user->membership;
         $membershipType = $membership ? $membership->membership->type : null;
 
+        // Reset monthly bookings if needed
+        $user->resetMonthlyBookingsIfNeeded();
+
         return response()->json([
             'success' => true,
             'data' => [
@@ -25,7 +28,11 @@ class UserController extends Controller
                     'name' => $user->name,
                     'email' => $user->email,
                     'profile_picture' => $user->profile_picture ? Storage::url($user->profile_picture) : null,
-                    'membership_type' => $membershipType
+                    'membership_type' => $membershipType,
+                    'points' => $user->points,
+                    'monthly_bookings' => $user->monthly_bookings,
+                    'monthly_booking_limit' => $user->getMonthlyBookingLimit(),
+                    'can_make_booking' => $user->canMakeBooking()
                 ]
             ]
         ]);
@@ -108,22 +115,37 @@ class UserController extends Controller
             return response()->json(['success' => false, 'message' => 'Forbidden'], 403);
         }
 
-        $allUsers = User::select('id', 'name', 'email', 'is_admin')->get();
+        // Get only users with membership tiers (exclude unassigned)
+        $allUsers = User::with(['membership.membership'])->get();
 
         $tiers = [
-            'Gold' => [],
             'Silver' => [],
-            'Bronze' => [],
+            'Gold' => [],
+            'Platinum' => [],
         ];
 
+        $assignedUsers = [];
+
         foreach ($allUsers as $u) {
+            $tierInfo = null;
             $activeMembership = $u->membership;
+            
             if ($activeMembership && $activeMembership->membership) {
-                $tier = $activeMembership->membership->type;
-                $tiers[$tier][] = [
+                $tierInfo = ucfirst($activeMembership->membership->type);
+                $tiers[$tierInfo][] = [
                     'id' => $u->id,
                     'name' => $u->name,
                     'email' => $u->email,
+                ];
+
+                // Only include users with assigned membership tiers
+                $assignedUsers[] = [
+                    'id' => $u->id,
+                    'name' => $u->name,
+                    'email' => $u->email,
+                    'membership_tier' => $tierInfo,
+                    'points' => $u->points ?? 0,
+                    'created_at' => $u->created_at
                 ];
             }
         }
@@ -136,8 +158,14 @@ class UserController extends Controller
                 'email' => $user->email,
                 'is_admin' => $user->is_admin,
             ],
-            'all_users' => $allUsers,
-            'users_by_tier' => $tiers
+            'assigned_users' => $assignedUsers,
+            'users_by_tier' => $tiers,
+            'statistics' => [
+                'total_assigned_users' => count($assignedUsers),
+                'silver_count' => count($tiers['Silver']),
+                'gold_count' => count($tiers['Gold']),
+                'platinum_count' => count($tiers['Platinum']),
+            ]
         ]);
     }
 
@@ -239,5 +267,53 @@ class UserController extends Controller
 
         $target->delete();
         return response()->json(['success' => true, 'message' => 'User deleted.']);
+    }
+
+    public function manageUsers(Request $request)
+    {
+        $user = $request->user();
+
+        if (!$user || !$user->is_admin) {
+            return response()->json(['success' => false, 'message' => 'Forbidden'], 403);
+        }
+
+        // Get all users with their membership information
+        $allUsers = User::with(['membership.membership'])->get();
+
+        $usersWithTierInfo = [];
+
+        foreach ($allUsers as $u) {
+            $tierInfo = null;
+            $activeMembership = $u->membership;
+            
+            if ($activeMembership && $activeMembership->membership) {
+                $tierInfo = ucfirst($activeMembership->membership->type);
+            }
+
+            $usersWithTierInfo[] = [
+                'id' => $u->id,
+                'name' => $u->name,
+                'email' => $u->email,
+                'is_admin' => $u->is_admin,
+                'membership_tier' => $tierInfo,
+                'points' => $u->points ?? 0,
+                'monthly_bookings' => $u->monthly_bookings ?? 0,
+                'created_at' => $u->created_at,
+                'last_login' => $u->updated_at // Approximate last activity
+            ];
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'users' => $usersWithTierInfo,
+                'statistics' => [
+                    'total_users' => count($usersWithTierInfo),
+                    'assigned_users' => count(array_filter($usersWithTierInfo, function($u) { return $u['membership_tier'] !== null; })),
+                    'unassigned_users' => count(array_filter($usersWithTierInfo, function($u) { return $u['membership_tier'] === null; })),
+                    'admin_users' => count(array_filter($usersWithTierInfo, function($u) { return $u['is_admin']; }))
+                ]
+            ]
+        ]);
     }
 }

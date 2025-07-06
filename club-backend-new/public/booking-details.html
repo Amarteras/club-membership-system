@@ -4,42 +4,100 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking Details - Leisure Sport Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/style.css">
+
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <main class="max-w-lg mx-auto w-full py-16 px-4 sm:px-6 lg:px-8">
-        <h1 class="text-3xl font-bold text-center mb-8">Booking Details</h1>
-        <div id="activityName" class="text-xl font-semibold text-center mb-6"></div>
-        <form id="bookingForm" class="bg-white p-6 rounded shadow-md">
-            <div class="mb-4">
-                <label for="date" class="block font-medium mb-1">Date</label>
-                <input type="date" id="date" name="date" class="w-full border rounded px-3 py-2" required>
+    <main class="booking-details-main">
+        <h1 class="booking-details-title">Booking Details</h1>
+        <div id="activityName" class="booking-activity-name"></div>
+        <div id="bookingLimits" class="booking-limits" style="margin: 20px 0; padding: 10px; background-color: #f0f0f0; border-radius: 5px;">
+            <p>Loading booking information...</p>
+        </div>
+        <form id="bookingForm" class="booking-form">
+            <div class="form-group">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" id="date" name="date" class="form-input" required>
             </div>
-            <div class="mb-4">
-                <label for="time" class="block font-medium mb-1">Time</label>
-                <input type="time" id="time" name="time" class="w-full border rounded px-3 py-2" required>
+            <div class="form-group">
+                <label for="time" class="form-label">Time</label>
+                <input type="time" id="time" name="time" class="form-input" required>
             </div>
-            <div class="mb-4">
-                <label for="duration" class="block font-medium mb-1">Duration (hours)</label>
-                <input type="number" id="duration" name="duration" min="1" max="8" class="w-full border rounded px-3 py-2" required>
+            <div class="form-group">
+                <label for="duration" class="form-label">Duration (hours)</label>
+                <input type="number" id="duration" name="duration" min="1" max="8" class="form-input" required>
             </div>
-            <button type="submit" class="w-full bg-[#671A1A] text-white py-2 rounded font-semibold">Confirm Booking</button>
+            <button type="submit" class="form-submit">Confirm Booking</button>
         </form>
-        <div id="bookingResult" class="mt-6 text-center"></div>
+        <div id="bookingResult" class="booking-result"></div>
     </main>
     <div id="footer-placeholder"></div>
     <script>
-    // Load header and footer
+    // Load header and footer dynamically
     document.addEventListener('DOMContentLoaded', function() {
         function loadHTML(url, elementId) {
             fetch(url)
-                .then(response => response.text())
-                .then(html => { document.getElementById(elementId).innerHTML = html; });
+                .then(response => {
+                    if (!response.ok) {
+                        document.getElementById(elementId).innerHTML = '<p style="color:red; text-align:center;">Failed to load ' + url + '.</p>';
+                        throw new Error('Failed to load ' + url);
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    const container = document.getElementById(elementId);
+                    if (container) {
+                        container.innerHTML = html;
+                    }
+                })
+                .catch(() => {});
         }
         loadHTML('header.html', 'header-placeholder');
         loadHTML('footer.html', 'footer-placeholder');
+        
+        // Load user booking limits
+        loadBookingLimits();
     });
+
+    function loadBookingLimits() {
+        const token = localStorage.getItem('auth_token');
+        if (!token) return;
+        
+        fetch('http://localhost:8000/api/profile', {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.data.user) {
+                const user = data.data.user;
+                const limitsDiv = document.getElementById('bookingLimits');
+                limitsDiv.innerHTML = `
+                    <p><strong>Monthly Bookings:</strong> ${user.monthly_bookings} / ${user.monthly_booking_limit}</p>
+                    <p><strong>Membership Tier:</strong> ${user.membership_type || 'Unknown'}</p>
+                    ${!user.can_make_booking ? '<p style="color: red;"><strong>⚠️ You have reached your monthly booking limit!</strong></p>' : ''}
+                `;
+                
+                // Disable form if limit reached
+                if (!user.can_make_booking) {
+                    const form = document.getElementById('bookingForm');
+                    const inputs = form.querySelectorAll('input, button');
+                    inputs.forEach(input => input.disabled = true);
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error loading booking limits:', error);
+        });
+    }
     // Get activity from URL
     const urlParams = new URLSearchParams(window.location.search);
     const activity = urlParams.get('activity');
@@ -71,12 +129,18 @@
         });
         const data = await res.json();
         if (data.success) {
-            document.getElementById('bookingResult').innerHTML = '<span style="color:green;">Booking confirmed!</span>';
+            document.getElementById('bookingResult').innerHTML = '<span class="success">Booking confirmed!</span>';
+            // Reload booking limits to show updated count
+            loadBookingLimits();
             setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
         } else {
-            document.getElementById('bookingResult').innerHTML = '<span style="color:red;">Booking failed: ' + (data.message || 'Unknown error') + '</span>';
+            let errorMessage = data.message || 'Unknown error';
+            if (data.data && data.data.monthly_bookings !== undefined) {
+                errorMessage += ` (Current bookings: ${data.data.monthly_bookings}/${data.data.monthly_limit})`;
+            }
+            document.getElementById('bookingResult').innerHTML = '<span class="error">Booking failed: ' + errorMessage + '</span>';
         }
     });
     </script>
 </body>
-</html> 
+</html>

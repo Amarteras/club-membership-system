@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Debug - Leisure Sport Club</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug-info { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .product { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .product img { max-width: 200px; height: auto; }
+        .affordable { background-color: #e8f5e8; }
+        .unaffordable { background-color: #ffeaea; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .disabled { opacity: 0.6; cursor: not-allowed; }
+        #log { background: #f9f9f9; padding: 10px; margin: 10px 0; max-height: 300px; overflow-y: auto; font-family: monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Products Debug Page</h1>
+    
+    <div class="debug-info">
+        <h3>Authentication Status</h3>
+        <p>Token exists: <span id="token-status">Checking...</span></p>
+        <p>User points: <span id="user-points">Loading...</span></p>
+        <button onclick="loginAsAdmin()">Login as Admin (1000 points)</button>
+        <button onclick="loginAsTestUser()">Login as Test User (500 points)</button>
+        <button onclick="logout()">Logout</button>
+        <button onclick="refreshData()">Refresh Data</button>
+    </div>
+    
+    <div class="debug-info">
+        <h3>Console Log</h3>
+        <div id="log"></div>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+    
+    <div class="debug-info">
+        <h3>Products</h3>
+        <div id="products-container">Loading...</div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8000/api';
+        let userPoints = 0;
+        let products = [];
+        
+        // Console log capture
+        function log(message) {
+            console.log(message);
+            const logElement = document.getElementById('log');
+            logElement.innerHTML += new Date().toLocaleTimeString() + ': ' + message + '<br>';
+            logElement.scrollTop = logElement.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            log('Page loaded, initializing...');
+            checkAuthStatus();
+            loadData();
+        });
+        
+        function checkAuthStatus() {
+            const token = localStorage.getItem('auth_token');
+            document.getElementById('token-status').textContent = token ? 'Yes' : 'No';
+            log('Token exists: ' + !!token);
+        }
+        
+        async function loadData() {
+            const token = localStorage.getItem('auth_token');
+            
+            if (token) {
+                log('Loading user points...');
+                await loadUserPoints();
+            } else {
+                log('No token, using guest mode');
+                userPoints = 0;
+                document.getElementById('user-points').textContent = 'Guest (0)';
+            }
+            
+            log('Loading products...');
+            await loadProducts();
+        }
+        
+        async function loadUserPoints() {
+            const token = localStorage.getItem('auth_token');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/profile`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                if (data.success && data.data.user) {
+                    userPoints = data.data.user.points;
+                    document.getElementById('user-points').textContent = userPoints;
+                    log(`User points loaded: ${userPoints}`);
+                } else {
+                    throw new Error('Failed to load user data');
+                }
+            } catch (error) {
+                log('Error loading user points: ' + error.message);
+                userPoints = 0;
+                document.getElementById('user-points').textContent = 'Error';
+            }
+        }
+        
+        async function loadProducts() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`);
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    products = data.data;
+                    log(`Loaded ${products.length} products`);
+                    displayProducts();
+                } else {
+                    throw new Error('Failed to load products');
+                }
+            } catch (error) {
+                log('Error loading products: ' + error.message);
+                document.getElementById('products-container').innerHTML = '<p style="color: red;">Failed to load products</p>';
+            }
+        }
+        
+        function displayProducts() {
+            const container = document.getElementById('products-container');
+            const token = localStorage.getItem('auth_token');
+            
+            log(`Displaying products with user points: ${userPoints}`);
+            
+            container.innerHTML = products.map(product => {
+                const canAfford = userPoints >= product.points_cost;
+                const lockIcon = canAfford ? '🔓' : '🔒';
+                const productClass = canAfford ? 'affordable' : 'unaffordable';
+                
+                log(`Product: ${product.name}, Cost: ${product.points_cost}, Can afford: ${canAfford}, Icon: ${lockIcon}`);
+                
+                return `
+                    <div class="product ${productClass}">
+                        <img src="${product.image}" alt="${product.name}"/>
+                        <h4>${product.name}</h4>
+                        <p><strong>Points Cost:</strong> ${product.points_cost}</p>
+                        <p><strong>Your Points:</strong> ${userPoints}</p>
+                        <p><strong>Can Afford:</strong> ${canAfford ? 'Yes' : 'No'}</p>
+                        <p><strong>Icon:</strong> ${lockIcon}</p>
+                        ${token ? 
+                            `<button onclick="redeemProduct(${product.id})" 
+                                    title="${canAfford ? 'Redeem for ' + product.points_cost + ' points' : 'Insufficient points'}"
+                                    ${canAfford ? '' : 'class="disabled"'}>
+                                ${lockIcon} Redeem for ${product.points_cost} points
+                            </button>` :
+                            `<button disabled title="Login to redeem">🔒 Login to redeem</button>`
+                        }
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        async function loginAsAdmin() {
+            log('Attempting admin login...');
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@club.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('auth_token', data.data.token);
+                    log(`Logged in as ${data.data.user.name}`);
+                    await refreshData();
+                } else {
+                    log(`Login failed: ${data.message}`);
+                }
+            } catch (error) {
+                log('Login error: ' + error.message);
+            }
+        }
+        
+        async function loginAsTestUser() {
+            log('Attempting test user login...');
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'test@example.com',
+                        password: 'password'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('auth_token', data.data.token);
+                    log(`Logged in as ${data.data.user.name}`);
+                    await refreshData();
+                } else {
+                    log(`Login failed: ${data.message}`);
+                }
+            } catch (error) {
+                log('Login error: ' + error.message);
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('auth_token');
+            log('Logged out');
+            refreshData();
+        }
+        
+        async function refreshData() {
+            checkAuthStatus();
+            await loadData();
+        }
+        
+        async function redeemProduct(productId) {
+            const token = localStorage.getItem('auth_token');
+            
+            if (!confirm('Are you sure you want to redeem this product?')) {
+                return;
+            }
+            
+            log(`Attempting to redeem product ${productId}...`);
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/products/${productId}/redeem`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    log(`Product redeemed! Remaining points: ${data.data.remaining_points}`);
+                    userPoints = data.data.remaining_points;
+                    document.getElementById('user-points').textContent = userPoints;
+                    displayProducts(); // Refresh the display
+                } else {
+                    log(`Redemption failed: ${data.message}`);
+                }
+            } catch (error) {
+                log('Redemption error: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

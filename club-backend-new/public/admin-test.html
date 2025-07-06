@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard Test</title>
+</head>
+<body>
+    <h1>Admin Dashboard Test</h1>
+    <button onclick="loginAndGoToDashboard()">Login as Admin and Go to Dashboard</button>
+    <div id="status"></div>
+    
+    <script>
+        async function loginAndGoToDashboard() {
+            try {
+                document.getElementById('status').textContent = 'Logging in...';
+                
+                const response = await fetch('http://localhost:8000/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@club.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('auth_token', data.data.token);
+                    document.getElementById('status').textContent = 'Login successful! Redirecting...';
+                    setTimeout(() => {
+                        window.location.href = 'admin_dashboard.html';
+                    }, 1000);
+                } else {
+                    document.getElementById('status').textContent = 'Login failed: ' + data.message;
+                }
+            } catch (error) {
+                document.getElementById('status').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

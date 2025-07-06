@@ -1,7 +1,10 @@
 // Register page JavaScript functionality
 
 // API base URL - update this to match your Laravel backend URL
-const API_BASE_URL = 'https://leisuresportclub.onrender.com/api';
+// Smart API URL detection (works for both local and production)
+const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+    ? 'http://127.0.0.1:8000/api' 
+    : 'https://leisuresportclub.onrender.com/api';
 
 function selectMembership(type) {
     // Remove selected class from all cards

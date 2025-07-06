@@ -1,5 +1,8 @@
 // Simulated payment JS
-const API_BASE_URL = 'https://leisuresportclub.onrender.com/api';
+// Smart API URL detection (works for both local and production)
+const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+    ? 'http://127.0.0.1:8000/api' 
+    : 'https://leisuresportclub.onrender.com/api';
 document.addEventListener('DOMContentLoaded', function() {
     // Check for registration data
     const regData = JSON.parse(localStorage.getItem('registration_data'));

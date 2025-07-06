@@ -102,6 +102,10 @@ Route::get('/test', function () {
     return 'Test route working!';
 });
 
+Route::get('/test-blade', function () {
+    return view('welcome');
+});
+
 Route::get('/health', function () {
     return response()->json([
         'status' => 'ok',

@@ -4,20 +4,66 @@ use Illuminate\Support\Facades\Route;
 
 // Serve the main frontend application
 Route::get('/', function () {
-    return view('home');
+    return response('<h1>Laravel is working!</h1><p>If you see this, the basic routing works.</p><a href="/test-view">Test View</a>', 200)
+        ->header('Content-Type', 'text/html');
 });
 
-// Frontend routes - serve Blade templates instead of raw HTML
+Route::get('/test-view', function () {
+    try {
+        return view('home-simple');
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'View compilation error',
+            'message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine()
+        ], 500);
+    }
+});
+
+Route::get('/test-home', function () {
+    try {
+        return view('home');
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Home view error',
+            'message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine()
+        ], 500);
+    }
+});
+
+// Frontend routes - temporarily use simple responses
 Route::get('/home', function () {
-    return view('home');
+    return response('<h1>Home Page</h1><a href="/login">Login</a> | <a href="/register">Register</a>', 200)
+        ->header('Content-Type', 'text/html');
 });
 
 Route::get('/login', function () {
-    return view('login');
+    try {
+        return view('login');
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Login view error',
+            'message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine()
+        ], 500);
+    }
 })->name('login');
 
 Route::get('/register', function () {
-    return view('register');
+    try {
+        return view('register');
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Register view error', 
+            'message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine()
+        ], 500);
+    }
 })->name('register');
 
 Route::get('/payment', function () {

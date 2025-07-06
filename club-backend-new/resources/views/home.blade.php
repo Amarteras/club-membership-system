@@ -74,37 +74,10 @@
    
     
     <div id="footer-placeholder"></div>
+    
+    <!-- Temporarily remove problematic JavaScript -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            function loadHTML(url, elementId) {
-            fetch(url)
-                .then(response => {
-                if (!response.ok) {
-                    console.error('Network response was not ok for ' + url + ': ' + response.statusText);
-                    document.getElementById(elementId).innerHTML = '<p style="color:red; text-align:center;">Failed to load ' + url + '. Please ensure the file exists in the same directory.</p>';
-                    throw new Error('Failed to load ' + url);
-                }
-                return response.text();
-                })
-                .then(html => {
-                // Remove any existing header/footer before inserting new one
-                const container = document.getElementById(elementId);
-                if (container) {
-                    container.innerHTML = '';
-                    container.innerHTML = html;
-                }
-                })
-                .catch(error => {
-                console.error('Error loading ' + url + ':', error);
-                const placeholder = document.getElementById(elementId);
-                if (placeholder && !placeholder.innerHTML.includes('Failed to load')) {
-                    placeholder.innerHTML = '<p style="color:red; text-align:center;">Error loading ' + url + '.</p>';
-                }
-                });
-            }
-            loadHTML('{{ asset("header.html") }}', 'header-placeholder');
-            loadHTML('{{ asset("footer.html") }}', 'footer-placeholder');
-        });
+        console.log('Home page loaded successfully');
     </script>
 </body>
 </html>

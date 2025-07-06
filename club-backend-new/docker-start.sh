@@ -28,22 +28,25 @@ chmod -R 775 /var/www/html/storage
 chown -R www-data:www-data /var/www/html/bootstrap/cache
 chmod -R 775 /var/www/html/bootstrap/cache
 
-# Clear all caches first
-echo "🧹 Clearing caches..."
+# Clear only config cache (safe to do before migrations)
+echo "🧹 Clearing config cache..."
 php artisan config:clear
-php artisan cache:clear
-php artisan route:clear
-php artisan view:clear
 
-# Run migrations
+# Run migrations FIRST to create tables including cache table
 echo "🔄 Running migrations..."
 php artisan migrate --force
+
+# NOW we can safely clear all caches since tables exist
+echo "🧹 Clearing all caches after migrations..."
+php artisan cache:clear || echo "Cache clear failed, continuing..."
+php artisan route:clear
+php artisan view:clear
 
 # Run seeders
 echo "🌱 Running seeders..."
 php artisan db:seed --force || echo "Seeding failed, continuing..."
 
-# Cache configuration
+# Cache configuration for production
 echo "⚡ Caching configuration..."
 php artisan config:cache
 php artisan route:cache
@@ -51,9 +54,9 @@ php artisan view:cache
 
 echo "✅ Laravel setup completed!"
 
-# Test basic PHP functionality
-echo "🧪 Testing basic route..."
-php artisan tinker --execute="echo 'Laravel loaded: ' . app()->version();"
+# Test basic Laravel functionality
+echo "🧪 Testing Laravel..."
+php -r "echo 'Laravel version: ' . trim(shell_exec('php artisan --version')) . PHP_EOL;"
 
 # Start Apache
 exec apache2-foreground

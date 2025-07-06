@@ -155,7 +155,22 @@ Route::get('/test', function () {
 });
 
 Route::get('/test-blade', function () {
-    return view('welcome');
+    return response()->json([
+        'message' => 'Blade templates have been removed - using HTML files instead',
+        'available_pages' => [
+            '/',
+            '/home',
+            '/login',
+            '/register',
+            '/about',
+            '/services',
+            '/products',
+            '/booking',
+            '/payment',
+            '/dashboard',
+            '/admin'
+        ]
+    ]);
 });
 
 Route::get('/health', function () {

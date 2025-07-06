@@ -6,12 +6,40 @@ echo "🚀 Starting Laravel application with Docker..."
 # Set environment variables for Laravel
 export APP_ENV=${APP_ENV:-production}
 export APP_DEBUG=${APP_DEBUG:-true}
-export APP_KEY=${APP_KEY:-}
+
+# Determine the correct path for .env file
+if [ -f "/var/www/html/.env" ]; then
+    ENV_FILE="/var/www/html/.env"
+elif [ -f ".env" ]; then
+    ENV_FILE=".env"
+else
+    ENV_FILE=""
+fi
+
+# Load APP_KEY from .env file if not set as environment variable
+if [ -z "$APP_KEY" ] && [ -n "$ENV_FILE" ]; then
+    echo "🔑 Loading APP_KEY from $ENV_FILE..."
+    APP_KEY_FROM_FILE=$(grep "^APP_KEY=" "$ENV_FILE" | cut -d'=' -f2- | sed 's/^["'"'"']//g' | sed 's/["'"'"']$//g')
+    if [ -n "$APP_KEY_FROM_FILE" ]; then
+        export APP_KEY="$APP_KEY_FROM_FILE"
+    fi
+fi
+
+# If still no APP_KEY, generate one
+if [ -z "$APP_KEY" ]; then
+    echo "🔑 Generating new APP_KEY..."
+    export APP_KEY="base64:$(openssl rand -base64 32)"
+    if [ -n "$ENV_FILE" ]; then
+        echo "APP_KEY=$APP_KEY" >> "$ENV_FILE"
+    fi
+fi
+
 export DB_CONNECTION=${DB_CONNECTION:-sqlite}
 export DB_DATABASE=${DB_DATABASE:-/var/www/html/database/database.sqlite}
 
 echo "🔧 Environment: $APP_ENV"
 echo "🔧 Debug: $APP_DEBUG"
+echo "🔧 APP_KEY: ${APP_KEY:0:20}... (truncated for security)"
 echo "🔧 Database: $DB_DATABASE"
 
 # Create database file if it doesn't exist

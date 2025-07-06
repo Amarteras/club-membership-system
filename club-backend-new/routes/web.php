@@ -2,31 +2,72 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Simplest possible test route
+// Home page - serve the main club homepage
 Route::get('/', function () {
+    return response()->file(public_path('home.html'));
+});
+
+// Home page route (alternative)
+Route::get('/home', function () {
+    return response()->file(public_path('home.html'));
+});
+
+// Login page
+Route::get('/login', function () {
+    return response()->file(public_path('login.html'));
+});
+
+// Register page
+Route::get('/register', function () {
+    return response()->file(public_path('register.html'));
+});
+
+// About page
+Route::get('/about', function () {
+    return response()->file(public_path('about.html'));
+});
+
+// Services page
+Route::get('/services', function () {
+    return response()->file(public_path('services.html'));
+});
+
+// Products page
+Route::get('/products', function () {
+    return response()->file(public_path('products.html'));
+});
+
+// Booking page
+Route::get('/booking', function () {
+    return response()->file(public_path('booking.html'));
+});
+
+// View schedule page
+Route::get('/view-schedule', function () {
+    return response()->file(public_path('view-schedule.html'));
+});
+
+// Policy page
+Route::get('/policy', function () {
+    return response()->file(public_path('policy.html'));
+});
+
+// Laravel status diagnostic route
+Route::get('/laravel-status', function () {
     return 'Laravel is working at: ' . now();
 });
 
-// Basic info route
-Route::get('/info', function () {
-    return [
-        'status' => 'Laravel loaded successfully',
-        'time' => now(),
-        'env' => app()->environment(),
-        'debug' => config('app.debug'),
-        'php' => phpversion(),
-        'laravel' => app()->version()
-    ];
-});
-
+// Payment page
 Route::get('/payment', function () {
     return response()->file(public_path('payment.html'));
 });
 
+// User Dashboard
 Route::get('/dashboard', function () {
     return response()->file(public_path('dashboard.html'));
 });
 
+// Admin routes
 Route::get('/admin', function () {
     return response()->file(public_path('admin_dashboard.html'));
 });
@@ -41,6 +82,18 @@ Route::get('/manage_activities', function () {
 
 Route::get('/manage_user', function () {
     return response()->file(public_path('manage_user.html'));
+});
+
+// Diagnostic and API routes
+Route::get('/info', function () {
+    return [
+        'status' => 'Laravel loaded successfully',
+        'time' => now(),
+        'env' => app()->environment(),
+        'debug' => config('app.debug'),
+        'php' => phpversion(),
+        'laravel' => app()->version()
+    ];
 });
 
 Route::get('/test-frontend', function () {

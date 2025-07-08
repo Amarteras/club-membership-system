@@ -1,90 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Manage Activities - Club Admin</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/dashboard.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Activities - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/manage_activities_inline.css">
 </head>
 <body>
-  <div class="dashboard-container">
-    <!-- Left Navigation Menu -->
-    <aside class="left-nav">
-      <div class="nav-header">
-        <div class="logo-section">
-          <i class="fas fa-times-circle logo-icon"></i>
-          <a href="home.html">
-            <img src="img/logo.png" alt="Logo" class="h-10 w-10 mr-3 rounded-md" onerror="this.onerror=null;this.src='https://via.placeholder.com/40x40?text=Logo';">
-          </a>
-          <span class="logo-text">Leisure Sport <span class="logo-subtext">Club</span></span>
-        </div>
-        <div class="profile-icons">
-          <i class="fas fa-user-circle profile-icon"></i>
-          <i class="fas fa-cog profile-icon"></i>
-          <div class="notification-icon">
-            <i class="fas fa-bell"></i>
-          </div>
-        </div>
-        <div class="search-box">
-          <i class="fas fa-search search-icon"></i>
-          <input type="text" placeholder="Search for..." class="search-input">
-        </div>
-      </div>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="admin_dashboard.html" class="nav-item active"><i class="fas fa-home nav-icon"></i> Dashboard</a></li>
-          <li><a href="admin_profile.html" class="nav-item"><i class="fas fa-user nav-icon"></i> Profile</a></li>
-          <li><a href="manage_user.html" class="nav-item"><i class="fas fa-users nav-icon"></i> Manage Users</a></li>
-          <li><a href="manage_activities.html" class="nav-item"><i class="fas fa-clipboard nav-icon"></i> Manage Activities</a></li>
-          <li><a href="#" class="nav-item"><i class="fas fa-tag nav-icon"></i> Products</a></li>
-          <li><a href="#" id="logoutLink" class="nav-item"><i class="fas fa-sign-out-alt nav-icon"></i> Logout</a></li>
-        </ul>
-      </nav>
-    </aside>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="img/logo.png" alt="Leisure Sport Club Logo" style="height: 50px; width: 50px; object-fit: contain; display: inline-block; vertical-align: middle; filter: brightness(0) saturate(100%) invert(13%) sepia(99%) saturate(7472%) hue-rotate(346deg) brightness(60%) contrast(140%);">
+                    <span style="vertical-align: middle;">Leisure Sport Club</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="admin_dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="manage_user.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Manage Users</span>
+                </a>
+                <a href="manage_activities.html" class="nav-item active">
+                    <i class="fas fa-calendar"></i>
+                    <span>Activities</span>
+                </a>
+                <a href="manage_facility_bookings.html" class="nav-item">
+                    <i class="fas fa-building"></i>
+                    <span>Facility Bookings</span>
+                </a>
+                <a href="manage_merchandise.html" class="nav-item">
+                    <i class="fas fa-gift"></i>
+                    <span>Merchandise</span>
+                </a>
+                <a href="#" id="logoutLink" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
 
-    <!-- Main Content -->
-    <div class="main-content-area">
-      <header class="dashboard-header">
-        <h1>Manage Activities</h1>
-      </header>
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Activity Management</h1>
+                <p>Create and manage scheduled club activities, classes, and events</p>
+            </div>
 
-      <main class="dashboard-main">
-        <div class="welcome-section">
-          <h2>Activities</h2>
-          <button id="addActivityBtn">+ Add Activity</button>
-        </div>
+            <!-- Statistics Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalActivities">0</div>
+                    <div class="stat-label">Total Activities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeActivities">0</div>
+                    <div class="stat-label">Active Activities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalEnrollments">0</div>
+                    <div class="stat-label">Total Enrollments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalParticipants">0</div>
+                    <div class="stat-label">Total Participants</div>
+                </div>
+            </div>
 
-        <div class="dashboard-card">
-          <h3>Activity List</h3>
-          <div id="activitiesContainer">
-            <p>Loading activities...</p>
-          </div>
-        </div>
-      </main>
+            <!-- Add Activity Button -->
+            <div class="card">
+                <h3><i class="fas fa-plus"></i> Quick Actions</h3>
+                <button onclick="openAddActivityModal()" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Activity
+                </button>
+                <button id="refreshBtn" onclick="activityManager.loadActivities()" class="btn btn-secondary">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button onclick="activityManager.syncParticipantCounts()" class="btn btn-info">
+                    <i class="fas fa-users"></i> Sync Counts
+                </button>
+            </div>
+
+            <!-- Activities Table -->
+            <div class="card">
+                <h3><i class="fas fa-calendar"></i> Scheduled Activities</h3>
+                <div class="table-container">
+                    <table class="activities-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Date & Time</th>
+                                <th>Location</th>
+                                <th>Enrollment</th>
+                                <th>Price</th>
+                                <th>Difficulty</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activitiesTableBody">
+                            <tr>
+                                <td colspan="8" class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading activities...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
     </div>
-  </div>
 
-  <!-- Modal for Add/Edit Activity -->
-  <div id="activityModal" class="modal" style="display:none;">
-    <div class="modal-content">
-      <span id="closeModal" class="close">&times;</span>
-      <h3 id="modalTitle">Add Activity</h3>
-      <form id="activityForm">
-        <input type="hidden" name="id" id="activityId" />
-        <label>Title:</label>
-        <input type="text" name="title" id="activityTitle" required />
-        <label>Description:</label>
-        <textarea name="description" id="activityDesc" required></textarea>
-        <label>Date:</label>
-        <input type="date" name="date" id="activityDate" required />
-        <button type="submit">Save</button>
-      </form>
+    <!-- Add/Edit Activity Modal -->
+    <div id="activityModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle"><i class="fas fa-plus"></i> Add New Activity</h3>
+            <form id="activityForm">
+                <input type="hidden" id="activityId">
+                
+                <div class="form-group">
+                    <label for="activityTitle">Activity Title *</label>
+                    <input type="text" id="activityTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="activityDescription">Description *</label>
+                    <textarea id="activityDescription" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="activityCategory">Category</label>
+                        <select id="activityCategory">
+                            <option value="Fitness">Fitness</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Swimming">Swimming</option>
+                            <option value="Dance">Dance</option>
+                            <option value="Wellness">Wellness</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Networking">Networking</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityDate">Date *</label>
+                        <input type="date" id="activityDate" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="activityStartTime">Start Time *</label>
+                        <input type="time" id="activityStartTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityEndTime">End Time *</label>
+                        <input type="time" id="activityEndTime" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="activityLocation">Location</label>
+                        <input type="text" id="activityLocation">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityInstructor">Instructor</label>
+                        <input type="text" id="activityInstructor">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="activityMaxParticipants">Max Participants</label>
+                        <input type="number" id="activityMaxParticipants" min="1" max="500" value="20">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityPrice">Price ($)</label>
+                        <input type="number" id="activityPrice" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="activityDifficulty">Difficulty Level</label>
+                        <select id="activityDifficulty">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityStatus">Status</label>
+                        <select id="activityStatus">
+                            <option value="Active">Active</option>
+                            <option value="Cancelled">Cancelled</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="activityRequirements">Requirements</label>
+                    <textarea id="activityRequirements" placeholder="Any special requirements or notes for participants"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeActivityModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-save">
+                        <i class="fas fa-save"></i> Save Activity
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-  </div>
 
-  <script src="js/manage_activities.js"></script>
+    <script src="js/activities.js"></script>
+    <script src="js/manage-activities.js"></script>
 </body>
 </html>

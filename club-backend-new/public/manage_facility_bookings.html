@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,                 <button onclick="openAddBookingModal()" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Booking
+                </button>tial-scale=1.0">
+    <title>Facility Booking Management - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/manage_activities_inline.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="img/logo.png" alt="Leisure Sport Club Logo" style="height: 50px; width: 50px; object-fit: contain; display: inline-block; vertical-align: middle; filter: brightness(0) saturate(100%) invert(13%) sepia(99%) saturate(7472%) hue-rotate(346deg) brightness(60%) contrast(140%);">
+                    <span style="vertical-align: middle;">Leisure Sport Club</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="admin_dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="manage_user.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Manage Users</span>
+                </a>
+                <a href="manage_activities.html" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Activities</span>
+                </a>
+                <a href="manage_facility_bookings.html" class="nav-item active">
+                    <i class="fas fa-building"></i>
+                    <span>Facility Bookings</span>
+                </a>
+                <a href="manage_merchandise.html" class="nav-item">
+                    <i class="fas fa-gift"></i>
+                    <span>Merchandise</span>
+                </a>
+                <a href="#" id="logoutLink" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Facility Booking Management</h1>
+                <p>Manage court reservations, pool bookings, and facility availability</p>
+            </div>
+
+            <!-- Statistics Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBookings">0</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="confirmedBookings">0</div>
+                    <div class="stat-label">Confirmed Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingBookings">0</div>
+                    <div class="stat-label">Pending Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="todayBookings">0</div>
+                    <div class="stat-label">Today's Bookings</div>
+                </div>
+            </div>
+
+            <!-- Facility Status Cards -->
+            <div class="card">
+                <h3><i class="fas fa-building"></i> Facility Status</h3>
+                <div class="facility-grid">
+                    <div class="facility-card" data-facility="pickleball">
+                        <div class="facility-icon">🎾</div>
+                        <h4>Pickle Ball Courts</h4>
+                        <div class="facility-status available">Available</div>
+                        <div class="facility-info">
+                            <span>Rate: $25/hour</span>
+                            <button class="btn btn-sm btn-primary" onclick="facilityManager.manageFacility('pickleball')">Manage</button>
+                        </div>
+                    </div>
+                    <div class="facility-card" data-facility="swimming">
+                        <div class="facility-icon">🏊</div>
+                        <h4>Swimming Pool</h4>
+                        <div class="facility-status available">Available</div>
+                        <div class="facility-info">
+                            <span>Rate: $30/hour</span>
+                            <button class="btn btn-sm btn-primary" onclick="facilityManager.manageFacility('swimming')">Manage</button>
+                        </div>
+                    </div>
+                    <div class="facility-card" data-facility="archery">
+                        <div class="facility-icon">🏹</div>
+                        <h4>Archery Range</h4>
+                        <div class="facility-status available">Available</div>
+                        <div class="facility-info">
+                            <span>Rate: $20/hour</span>
+                            <button class="btn btn-sm btn-primary" onclick="facilityManager.manageFacility('archery')">Manage</button>
+                        </div>
+                    </div>
+                    <div class="facility-card" data-facility="horseriding">
+                        <div class="facility-icon">🐎</div>
+                        <h4>Horse Riding Arena</h4>
+                        <div class="facility-status available">Available</div>
+                        <div class="facility-info">
+                            <span>Rate: $50/hour</span>
+                            <button class="btn btn-sm btn-primary" onclick="facilityManager.manageFacility('horseriding')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <h3><i class="fas fa-plus"></i> Quick Actions</h3>
+                <button onclick="openAddBookingModal()" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Booking
+                </button>
+                <button id="refreshBtn" onclick="facilityBookingManager.loadBookings()" class="btn btn-secondary">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+                <button onclick="facilityManager.exportBookings()" class="btn btn-info">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+
+            <!-- Bookings Table -->
+            <div class="card">
+                <h3><i class="fas fa-calendar-check"></i> Facility Bookings</h3>
+                <div class="table-container">
+                    <table class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Facility</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading bookings...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle"><i class="fas fa-plus"></i> New Facility Booking</h3>
+            <form id="bookingForm">
+                <input type="hidden" id="bookingId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingFacility">Facility *</label>
+                        <select id="bookingFacility" name="bookingFacility" required>
+                            <option value="">Select Facility</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookingUserName">User Name *</label>
+                        <input type="text" id="bookingUserName" name="bookingUserName" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingPhone">Phone Number *</label>
+                        <input type="tel" id="bookingPhone" name="bookingPhone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookingDate">Date *</label>
+                        <input type="date" id="bookingDate" name="bookingDate" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingTime">Start Time *</label>
+                        <input type="time" id="bookingTime" name="bookingTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookingDuration">Duration *</label>
+                        <select id="bookingDuration" name="bookingDuration" required>
+                            <option value="1 hour">1 hour</option>
+                            <option value="1.5 hours">1.5 hours</option>
+                            <option value="2 hours">2 hours</option>
+                            <option value="3 hours">3 hours</option>
+                            <option value="4 hours">4 hours</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingStatus">Status</label>
+                        <select id="bookingStatus" name="bookingStatus">
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookingCost">Total Cost</label>
+                        <input type="number" id="bookingCost" name="bookingCost" readonly>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookingNotes">Special Notes</label>
+                    <textarea id="bookingNotes" name="bookingNotes" placeholder="Any special requirements or notes"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" id="cancelBooking">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-save">
+                        <i class="fas fa-save"></i> Save Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/facility-bookings.js"></script>
+</body>
+</html>
